@@ -57,7 +57,7 @@ export default function CheckoutPage() {
       <div className="min-h-screen flex flex-col bg-stone-50">
         <StoreHeader />
         <div className="flex-1 max-w-7xl mx-auto px-4 py-20 text-center space-y-4">
-          <div className="text-5xl">🍯</div>
+          <img src="/vidyami-logo.png" alt="VIDYAMI HONEY" className="w-14 h-14 object-contain mx-auto opacity-80" />
           <h2 className="text-2xl font-serif font-black text-amber-950">
             {t('checkout.empty_title', 'Your Cart is Empty')}
           </h2>

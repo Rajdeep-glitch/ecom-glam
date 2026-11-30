@@ -155,7 +155,7 @@ export default function StorefrontHomePage() {
             </div>
           ) : products.length === 0 ? (
             <div className="text-center py-20 rounded-3xl glass-card border border-white/80 p-8 space-y-3 shadow-xl">
-              <div className="text-5xl">🍯</div>
+              <img src="/vidyami-logo.png" alt="VIDYAMI HONEY" className="w-14 h-14 object-contain mx-auto opacity-80" />
               <h3 className="font-serif font-black text-lg text-amber-950">
                 {t('catalog.empty_title', 'No honey varieties found matching your filters.')}
               </h3>

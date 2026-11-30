@@ -18,7 +18,9 @@ export default function CategoryBar({
       <div className="rounded-2xl glass-card border border-white/80 p-4 shadow-xl shadow-amber-950/5">
         <div className="flex items-center justify-between mb-3 px-1">
           <h3 className="font-serif font-bold text-xs sm:text-sm text-amber-950 flex items-center gap-2">
-            <span className="p-1 rounded-lg bg-amber-100 text-amber-800">🍯</span>
+            <span className="p-1 rounded-lg bg-white/90 border border-amber-200/70 flex items-center justify-center">
+              <img src="/vidyami-logo.png" alt="VIDYAMI HONEY" className="w-4 h-4 object-contain" />
+            </span>
             <span>{t('filter.all_categories', 'All Honey Varieties')}</span>
           </h3>
         </div>

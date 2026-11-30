@@ -120,7 +120,7 @@ export default function CartDrawer() {
           <div className="flex-1 overflow-y-auto p-4 space-y-3.5">
             {cart.length === 0 ? (
               <div className="text-center py-20 text-stone-500 space-y-3">
-                <div className="text-5xl">🍯</div>
+                <img src="/vidyami-logo.png" alt="VIDYAMI HONEY" className="w-14 h-14 object-contain mx-auto opacity-80" />
                 <p className="text-sm font-medium">
                   {t('cart.empty', 'Your cart is empty. Indulge in raw natural honey today!')}
                 </p>

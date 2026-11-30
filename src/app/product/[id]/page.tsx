@@ -62,7 +62,7 @@ export default function ProductDetailPage() {
       <div className="min-h-screen flex flex-col bg-stone-50">
         <StoreHeader />
         <div className="flex-1 flex items-center justify-center">
-          <div className="text-4xl animate-bounce">🍯</div>
+          <img src="/vidyami-logo.png" alt="VIDYAMI HONEY" className="w-12 h-12 object-contain animate-bounce" />
         </div>
         <StoreFooter />
       </div>
@@ -379,8 +379,8 @@ export default function ProductDetailPage() {
                       }`}
                     >
                       <div className="flex items-center gap-3">
-                        <div className="w-9 h-9 rounded-xl bg-amber-200/70 text-amber-950 flex items-center justify-center font-bold text-base">
-                          🍯
+                        <div className="w-9 h-9 rounded-xl bg-white/95 border border-amber-200/80 p-1.5 flex items-center justify-center">
+                          <img src="/vidyami-logo.png" alt="VIDYAMI HONEY" className="w-full h-full object-contain" />
                         </div>
                         <div>
                           <div className="text-xs font-black text-amber-950">{t('product.glass_jar', 'Glass Jar')}</div>

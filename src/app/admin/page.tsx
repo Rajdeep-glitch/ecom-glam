@@ -40,7 +40,7 @@ export default function AdminDashboardPage() {
       <div>
         <AdminHeader title="Sales Trajectory & Operations Overview" />
         <div className="p-8 flex items-center justify-center min-h-[500px]">
-          <div className="animate-spin text-amber-600 text-4xl">🍯</div>
+          <img src="/vidyami-logo.png" alt="VIDYAMI HONEY" className="w-12 h-12 object-contain animate-pulse" />
         </div>
       </div>
     );

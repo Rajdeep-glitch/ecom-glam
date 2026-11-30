@@ -43,7 +43,7 @@ export default function OrderSuccessPage() {
       <div className="min-h-screen flex flex-col bg-stone-50">
         <StoreHeader />
         <div className="flex-1 flex items-center justify-center">
-          <div className="text-4xl animate-spin text-amber-600">🍯</div>
+          <img src="/vidyami-logo.png" alt="VIDYAMI HONEY" className="w-12 h-12 object-contain animate-pulse" />
         </div>
         <StoreFooter />
       </div>
