@@ -92,44 +92,12 @@ export default function HeroBanner({ onExploreClick }: { onExploreClick?: () => 
             {/* Main Glassmorphic Photo Container */}
             <div className="group relative rounded-3xl p-3 glass-card-dark border border-amber-400/30 shadow-2xl shadow-amber-950/40 overflow-hidden space-y-3">
               {/* Product Visual Container with Aspect Ratio */}
-              <div className="relative aspect-[4/3] sm:aspect-[16/11] rounded-2xl overflow-hidden shadow-inner border border-amber-500/20 bg-amber-950/50">
+              <div className="relative aspect-[4/3] sm:aspect-[16/11] rounded-2xl overflow-hidden shadow-inner border border-amber-500/20 bg-gradient-to-b from-amber-50/95 via-white to-amber-100/90 flex items-center justify-center p-3">
                 <img
-                  src="/hero-honey.jpg"
-                  alt="Pure artisanal raw honey jar with golden nectar dipper and organic honeycomb"
-                  className="w-full h-full object-cover transform transition-transform duration-700 group-hover:scale-105"
+                  src="https://nrtxkkrpgzvymjizqllz.supabase.co/storage/v1/object/public/product-media/honey/pure-honey/NATURAL_AND_WILD_FLOWER_HONEY_FRONT.png"
+                  alt="VIDYAMI HONEY Natural & Wild Flower Raw Honey"
+                  className="w-full h-full object-contain transform transition-transform duration-700 group-hover:scale-105"
                 />
-
-                {/* Refined Gradient Overlay for Contrast */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20 pointer-events-none" />
-
-                {/* Floating Micro Badge Top-Left */}
-                <div className="absolute top-3 left-3 px-3 py-1.5 rounded-full bg-stone-950/70 backdrop-blur-md border border-amber-400/40 text-amber-200 text-[11px] font-semibold flex items-center gap-1.5 shadow-lg">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                  <span>{t('hero.badge_raw', '100% Raw • NMR Lab Tested')}</span>
-                </div>
-
-                {/* Floating Micro Badge Top-Right */}
-                <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-amber-500/25 backdrop-blur-md border border-amber-300/40 text-amber-100 text-[10px] font-mono font-bold tracking-wider">
-                  {t('hero.badge_season', 'WINTER 2026')}
-                </div>
-
-                {/* Bottom Overlay Info Banner */}
-                <div className="absolute bottom-3 inset-x-3 p-2.5 rounded-xl bg-black/60 backdrop-blur-md border border-white/10 flex items-center justify-between text-white">
-                  <div className="flex items-center gap-2">
-                    <div className="w-7 h-7 rounded-lg bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-sm">
-                      🍯
-                    </div>
-                    <div>
-                      <div className="text-xs font-bold leading-tight text-amber-100">{t('hero.card_title', 'Artisanal Reserve Harvest')}</div>
-                      <div className="text-[10px] text-amber-200/70">{t('hero.card_sub', 'Glass & PET • 500g / 1kg Matrix')}</div>
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <span className="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[10px] font-bold">
-                      {t('hero.in_stock_badge', 'IN STOCK')}
-                    </span>
-                  </div>
-                </div>
               </div>
 
               {/* Harvest Metrics Glass Row Below Photo */}
