@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getSystemHealthMetrics } from '@/lib/metrics';
 import { getAllCircuitStatus } from '@/lib/externalApi';
 import { cacheManager } from '@/lib/cache';
+import { isRedisConfigured } from '@/lib/redis';
 
 export const dynamic = 'force-dynamic';
 
@@ -24,6 +25,7 @@ export async function GET(req: NextRequest) {
       telemetry: metrics,
       circuitBreakers: circuits,
       cache: cacheStats,
+      redisConnected: isRedisConfigured(),
     },
     {
       status: 200,

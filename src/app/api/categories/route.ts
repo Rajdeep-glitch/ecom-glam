@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
 import { requireRole } from '@/lib/auth';
-import { checkRateLimit, RATE_LIMIT_TIERS } from '@/lib/rateLimit';
+import { checkRateLimitAsync, RATE_LIMIT_TIERS } from '@/lib/rateLimit';
 import { cacheManager, cachedJsonResponse } from '@/lib/cache';
 import { recordRequestStart } from '@/lib/metrics';
 
@@ -10,7 +10,7 @@ export const dynamic = 'force-dynamic';
 export async function GET(req: NextRequest) {
   const endRequestMetric = recordRequestStart();
   try {
-    const rateCheck = checkRateLimit(req, RATE_LIMIT_TIERS.BROWSE);
+    const rateCheck = await checkRateLimitAsync(req, RATE_LIMIT_TIERS.BROWSE);
     if (!rateCheck.allowed && rateCheck.response) {
       endRequestMetric(429);
       return rateCheck.response;
@@ -22,7 +22,7 @@ export async function GET(req: NextRequest) {
     const ifNoneMatch = req.headers.get('if-none-match');
 
     const cacheKey = `categories:${lang}:${includeAll}`;
-    const cached = cacheManager.get<any[]>(cacheKey);
+    const cached = await cacheManager.getAsync<any[]>(cacheKey);
 
     if (cached) {
       endRequestMetric(cached.isStale ? 200 : 304);
@@ -65,7 +65,7 @@ export async function GET(req: NextRequest) {
       };
     });
 
-    const etag = cacheManager.set(cacheKey, localized, 300, ['categories']);
+    const etag = await cacheManager.setAsync(cacheKey, localized, 300, ['categories']);
     endRequestMetric(200);
     return cachedJsonResponse(localized, etag, ifNoneMatch, {
       maxAge: 180,
@@ -123,7 +123,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Invalidate cached categories on mutation
-    cacheManager.invalidateTag('categories');
+    await cacheManager.invalidateTagAsync('categories');
 
     const created = await prisma.category.findUnique({
       where: { id: category.id },

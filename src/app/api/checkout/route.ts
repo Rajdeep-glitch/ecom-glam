@@ -4,7 +4,7 @@ import prisma from '@/lib/prisma';
 import { getUserFromRequest } from '@/lib/auth';
 import { calculateShippingDetails } from '@/lib/shipping';
 import { CartItem } from '@/lib/types';
-import { checkRateLimit, RATE_LIMIT_TIERS } from '@/lib/rateLimit';
+import { checkRateLimitAsync, RATE_LIMIT_TIERS } from '@/lib/rateLimit';
 import { cacheManager } from '@/lib/cache';
 import { recordRequestStart } from '@/lib/metrics';
 
@@ -12,7 +12,7 @@ export async function POST(req: NextRequest) {
   const endRequestMetric = recordRequestStart();
   try {
     // 1. Enforce strict checkout rate limiting (Anti-bot / Anti-carding / Scalper protection)
-    const rateCheck = checkRateLimit(req, RATE_LIMIT_TIERS.CHECKOUT);
+    const rateCheck = await checkRateLimitAsync(req, RATE_LIMIT_TIERS.CHECKOUT);
     if (!rateCheck.allowed && rateCheck.response) {
       endRequestMetric(429);
       return rateCheck.response;
@@ -268,7 +268,7 @@ export async function POST(req: NextRequest) {
     });
 
     // Invalidate product catalog cache immediately so storefront reflects updated stock
-    cacheManager.invalidateTag('products');
+    await cacheManager.invalidateTagAsync('products');
 
     const populatedOrder = await prisma.order.findUnique({
       where: { id: result.id },

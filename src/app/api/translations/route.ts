@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
 import { requireRole } from '@/lib/auth';
-import { checkRateLimit, RATE_LIMIT_TIERS } from '@/lib/rateLimit';
+import { checkRateLimitAsync, RATE_LIMIT_TIERS } from '@/lib/rateLimit';
 import { cacheManager, cachedJsonResponse } from '@/lib/cache';
 import { recordRequestStart } from '@/lib/metrics';
 
@@ -10,7 +10,7 @@ export const dynamic = 'force-dynamic';
 export async function GET(req: NextRequest) {
   const endRequestMetric = recordRequestStart();
   try {
-    const rateCheck = checkRateLimit(req, RATE_LIMIT_TIERS.BROWSE);
+    const rateCheck = await checkRateLimitAsync(req, RATE_LIMIT_TIERS.BROWSE);
     if (!rateCheck.allowed && rateCheck.response) {
       endRequestMetric(429);
       return rateCheck.response;
@@ -22,7 +22,7 @@ export async function GET(req: NextRequest) {
     const ifNoneMatch = req.headers.get('if-none-match');
 
     const cacheKey = `translations:${lang}:${all}`;
-    const cached = cacheManager.get<any>(cacheKey);
+    const cached = await cacheManager.getAsync<any>(cacheKey);
 
     if (cached) {
       endRequestMetric(cached.isStale ? 200 : 304);
@@ -52,7 +52,7 @@ export async function GET(req: NextRequest) {
       }
 
       const result = Object.values(grouped);
-      const etag = cacheManager.set(cacheKey, result, 600, ['translations']);
+      const etag = await cacheManager.setAsync(cacheKey, result, 600, ['translations']);
       endRequestMetric(200);
       return cachedJsonResponse(result, etag, ifNoneMatch, {
         maxAge: 300,
@@ -80,7 +80,7 @@ export async function GET(req: NextRequest) {
       }
     }
 
-    const etag = cacheManager.set(cacheKey, dictionary, 600, ['translations']);
+    const etag = await cacheManager.setAsync(cacheKey, dictionary, 600, ['translations']);
     endRequestMetric(200);
     return cachedJsonResponse(dictionary, etag, ifNoneMatch, {
       maxAge: 300,
@@ -131,7 +131,7 @@ export async function PUT(req: NextRequest) {
     }
 
     // Invalidate cached translations
-    cacheManager.invalidateTag('translations');
+    await cacheManager.invalidateTagAsync('translations');
 
     endRequestMetric(200);
     return NextResponse.json({ success: true, message: 'Translation updated successfully' });

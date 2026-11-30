@@ -114,11 +114,11 @@ export default function StorefrontHomePage() {
             <div>
               <h2 className="font-serif font-black text-2xl sm:text-3xl text-amber-950">
                 {selectedCategory
-                  ? categories.find((c) => c.id === selectedCategory)?.name || 'Filtered Harvest'
+                  ? categories.find((c) => c.id === selectedCategory)?.name || t('filter.filtered_harvest', 'Filtered Harvest')
                   : t('filter.all_categories', 'All Honey Varieties')}
               </h2>
               <p className="text-xs text-stone-500 mt-1 font-medium">
-                Showing {products.length} artisanal honey selections
+                {t('catalog.showing_prefix', 'Showing')} {products.length} {t('catalog.showing_suffix', 'artisanal honey selections')}
               </p>
             </div>
 
@@ -157,16 +157,16 @@ export default function StorefrontHomePage() {
             <div className="text-center py-20 rounded-3xl glass-card border border-white/80 p-8 space-y-3 shadow-xl">
               <div className="text-5xl">🍯</div>
               <h3 className="font-serif font-black text-lg text-amber-950">
-                No honey varieties found matching your filters.
+                {t('catalog.empty_title', 'No honey varieties found matching your filters.')}
               </h3>
               <p className="text-xs text-stone-500">
-                Try clearing the packaging or weight filters to view available harvests.
+                {t('catalog.empty_sub', 'Try clearing the packaging or weight filters to view available harvests.')}
               </p>
               <button
                 onClick={handleResetFilters}
                 className="px-5 py-2.5 bg-gradient-to-r from-amber-600 to-yellow-500 text-white rounded-full text-xs font-bold shadow-md shadow-amber-600/30"
               >
-                View All Varieties
+                {t('catalog.view_all', 'View All Varieties')}
               </button>
             </div>
           ) : (

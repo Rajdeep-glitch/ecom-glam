@@ -107,7 +107,7 @@ export default function ProductFilterBar({
                     : 'text-stone-600 hover:text-amber-950'
                 }`}
               >
-                All
+                {t('filter.all', 'All')}
               </button>
               <button
                 type="button"
@@ -119,7 +119,7 @@ export default function ProductFilterBar({
                 }`}
               >
                 <ShieldAlert className="w-3 h-3 text-amber-300" />
-                <span>Glass</span>
+                <span>{t('product.glass_short', 'Glass')}</span>
               </button>
               <button
                 type="button"
@@ -131,7 +131,7 @@ export default function ProductFilterBar({
                 }`}
               >
                 <Box className="w-3 h-3 text-stone-400" />
-                <span>PET</span>
+                <span>{t('product.pet_short', 'PET')}</span>
               </button>
             </div>
           </div>
@@ -151,7 +151,7 @@ export default function ProductFilterBar({
                     : 'text-stone-600 hover:text-amber-950'
                 }`}
               >
-                All Sizes
+                {t('filter.all_sizes', 'All Sizes')}
               </button>
               <button
                 type="button"

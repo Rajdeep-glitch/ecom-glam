@@ -65,7 +65,7 @@ export default function ProductCard({ product }: { product: any }) {
         {/* Floating Savings Capsule */}
         {savingsPercent > 0 && (
           <span className="absolute top-3.5 left-3.5 z-10 bg-gradient-to-r from-amber-600 to-yellow-500 text-white font-black text-[10px] px-3 py-1 rounded-full shadow-lg shadow-amber-900/30 uppercase tracking-wider">
-            SAVE {savingsPercent}%
+            {t('product.save', 'SAVE')} {savingsPercent}%
           </span>
         )}
 
@@ -78,14 +78,14 @@ export default function ProductCard({ product }: { product: any }) {
         {isFragile && (
           <span className="absolute bottom-3 left-3 z-10 inline-flex items-center gap-1.5 bg-amber-950/80 backdrop-blur-md text-amber-200 font-bold text-[10px] px-2.5 py-1 rounded-xl shadow-md border border-amber-500/30">
             <ShieldAlert className="w-3 h-3 text-amber-400" />
-            <span>Fragile Glass</span>
+            <span>{t('product.fragile_glass', 'Fragile Glass')}</span>
           </span>
         )}
 
         {/* Gross Tare Capsule */}
         <span className="absolute bottom-3 right-3 z-10 inline-flex items-center gap-1 bg-white/85 backdrop-blur-md text-stone-700 font-mono text-[10px] px-2.5 py-1 rounded-xl shadow-xs border border-white/60">
           <Scale className="w-2.5 h-2.5 text-stone-500" />
-          <span>{grossWeight}g tare</span>
+          <span>{grossWeight}g {t('product.tare_unit', 'tare')}</span>
         </span>
 
         {/* Hover Product Details Overlay */}
@@ -99,7 +99,9 @@ export default function ProductCard({ product }: { product: any }) {
                 {product.categoryName}
               </span>
               <span className="text-[10px] font-mono text-emerald-300">
-                {activeVariant?.stockQuantity > 0 ? `${activeVariant.stockQuantity} in stock` : 'Out of stock'}
+                {activeVariant?.stockQuantity > 0
+                  ? `${activeVariant.stockQuantity} ${t('product.in_stock_count', 'in stock')}`
+                  : t('product.out_of_stock', 'Out of stock')}
               </span>
             </div>
             <h4 className="font-serif font-bold text-sm text-white leading-snug">
@@ -107,7 +109,7 @@ export default function ProductCard({ product }: { product: any }) {
             </h4>
             {product.floralOrigin && (
               <p className="text-[11px] text-amber-200">
-                <span className="font-semibold text-amber-400">Origin:</span> {product.floralOrigin}
+                <span className="font-semibold text-amber-400">{t('product.origin', 'Origin:')}</span> {product.floralOrigin}
               </p>
             )}
             <p className="text-[11px] text-amber-100/90 leading-relaxed line-clamp-3">
@@ -115,13 +117,13 @@ export default function ProductCard({ product }: { product: any }) {
             </p>
             {product.purityNotes && (
               <p className="text-[10px] text-emerald-200/90 leading-snug">
-                <span className="font-semibold text-emerald-300">Purity:</span> {product.purityNotes}
+                <span className="font-semibold text-emerald-300">{t('product.purity', 'Purity:')}</span> {product.purityNotes}
               </p>
             )}
           </div>
           <div className="pt-2 border-t border-amber-500/20 flex items-center justify-between text-[11px] font-bold text-amber-300">
             <span>SKU: {activeVariant?.sku}</span>
-            <span>View Full Details →</span>
+            <span>{t('product.view_details', 'View Full Details →')}</span>
           </div>
         </Link>
       </div>
@@ -144,7 +146,7 @@ export default function ProductCard({ product }: { product: any }) {
         <div className="space-y-2.5 pt-3 mt-3 border-t border-amber-100/70">
           {/* Packaging Selector */}
           <div className="flex items-center gap-2">
-            <span className="text-[10px] font-bold text-amber-900/60 uppercase w-10 shrink-0">Jar:</span>
+            <span className="text-[10px] font-bold text-amber-900/60 uppercase w-10 shrink-0">{t('product.jar_label', 'Jar:')}</span>
             <div className="grid grid-cols-2 gap-1.5 flex-1">
               <button
                 type="button"
@@ -156,7 +158,7 @@ export default function ProductCard({ product }: { product: any }) {
                 }`}
               >
                 <ShieldAlert className="w-3 h-3 text-amber-300" />
-                <span>Glass</span>
+                <span>{t('product.glass_short', 'Glass')}</span>
               </button>
 
               <button
@@ -169,14 +171,14 @@ export default function ProductCard({ product }: { product: any }) {
                 }`}
               >
                 <Box className="w-3 h-3 text-stone-400" />
-                <span>PET</span>
+                <span>{t('product.pet_short', 'PET')}</span>
               </button>
             </div>
           </div>
 
           {/* Weight Capacity Selector */}
           <div className="flex items-center gap-2">
-            <span className="text-[10px] font-bold text-amber-900/60 uppercase w-10 shrink-0">Size:</span>
+            <span className="text-[10px] font-bold text-amber-900/60 uppercase w-10 shrink-0">{t('product.size_label', 'Size:')}</span>
             <div className="grid grid-cols-2 gap-1.5 flex-1">
               <button
                 type="button"
@@ -199,7 +201,7 @@ export default function ProductCard({ product }: { product: any }) {
                     : 'bg-white/80 hover:bg-white text-stone-600 border border-stone-200/80'
                 }`}
               >
-                1kg (Family)
+                {t('product.family_pack', '1kg (Family)')}
               </button>
             </div>
           </div>
@@ -219,7 +221,7 @@ export default function ProductCard({ product }: { product: any }) {
               )}
             </div>
             <div className="text-[10px] font-mono text-emerald-700 font-semibold">
-              Tax Incl. (5% GST)
+              {t('product.tax_incl', 'Tax Incl. (5% GST)')}
             </div>
           </div>
 
@@ -234,7 +236,7 @@ export default function ProductCard({ product }: { product: any }) {
             {added ? (
               <>
                 <Check className="w-3.5 h-3.5" />
-                <span>Added!</span>
+                <span>{t('product.added', 'Added!')}</span>
               </>
             ) : (
               <>

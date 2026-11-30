@@ -64,7 +64,7 @@ export default function StoreHeader({ onSearch }: { onSearch?: (q: string) => vo
               {t('nav.store_name', 'Royal Nectar Apiaries')}
             </span>
             <span className="hidden sm:block text-[10px] tracking-widest uppercase font-semibold text-amber-700/90">
-              Direct Artisanal Honey Harvest
+              {t('nav.subtitle', 'Direct Artisanal Honey Harvest')}
             </span>
           </div>
         </Link>
@@ -102,10 +102,10 @@ export default function StoreHeader({ onSearch }: { onSearch?: (q: string) => vo
 
             {langMenuOpen && (
               <div
-                className={`absolute ${direction === 'rtl' ? 'left-0' : 'right-0'} mt-2 w-48 rounded-2xl glass-card border border-white/90 shadow-2xl py-2 z-50 animate-fadeIn`}
+                className={`absolute ${direction === 'rtl' ? 'left-0' : 'right-0'} mt-2 w-48 rounded-2xl bg-white/95 backdrop-blur-2xl border border-amber-200/80 shadow-2xl py-2 z-50 animate-fadeIn`}
               >
-                <div className="px-3.5 py-1 text-[10px] font-bold text-amber-800/60 uppercase tracking-wider border-b border-amber-100">
-                  Select Language / भाषा
+                <div className="px-3.5 py-1 text-[10px] font-bold text-amber-800/70 uppercase tracking-wider border-b border-amber-100">
+                  {t('nav.select_lang', 'Select Language')}
                 </div>
                 {languages.map((l) => (
                   <button

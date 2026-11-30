@@ -34,9 +34,9 @@ export default function HeroBanner({ onExploreClick }: { onExploreClick?: () => 
 
             {/* Cinematic Headline with Luminous Amber Gradient */}
             <h1 className="font-serif font-black text-3xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.08] text-balance">
-              <span className="text-white">Pure Unprocessed</span>{' '}
+              <span className="text-white">{t('hero.title_prefix', 'Pure Unprocessed')}</span>{' '}
               <span className="bg-clip-text text-transparent bg-gradient-to-r from-amber-200 via-yellow-300 to-amber-400 drop-shadow-sm">
-                Nectar From Untamed Flora
+                {t('hero.title_highlight', 'Nectar From Untamed Flora')}
               </span>
             </h1>
 
@@ -71,15 +71,15 @@ export default function HeroBanner({ onExploreClick }: { onExploreClick?: () => 
             <div className="pt-6 border-t border-amber-800/40 grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 text-[11px] text-amber-200/90 font-medium">
               <div className="flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span>Zero Sugar Syrups</span>
+                <span>{t('hero.pillar_sugar', 'Zero Sugar Syrups')}</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-amber-400" />
-                <span>Glass & PET Matrix</span>
+                <span>{t('hero.pillar_matrix', 'Glass & PET Matrix')}</span>
               </div>
               <div className="flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-yellow-400" />
-                <span>NMR Certified</span>
+                <span>{t('hero.pillar_nmr', 'NMR Certified')}</span>
               </div>
             </div>
           </div>
@@ -105,12 +105,12 @@ export default function HeroBanner({ onExploreClick }: { onExploreClick?: () => 
                 {/* Floating Micro Badge Top-Left */}
                 <div className="absolute top-3 left-3 px-3 py-1.5 rounded-full bg-stone-950/70 backdrop-blur-md border border-amber-400/40 text-amber-200 text-[11px] font-semibold flex items-center gap-1.5 shadow-lg">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                  <span>100% Raw • NMR Lab Tested</span>
+                  <span>{t('hero.badge_raw', '100% Raw • NMR Lab Tested')}</span>
                 </div>
 
                 {/* Floating Micro Badge Top-Right */}
                 <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-amber-500/25 backdrop-blur-md border border-amber-300/40 text-amber-100 text-[10px] font-mono font-bold tracking-wider">
-                  WINTER 2026
+                  {t('hero.badge_season', 'WINTER 2026')}
                 </div>
 
                 {/* Bottom Overlay Info Banner */}
@@ -120,13 +120,13 @@ export default function HeroBanner({ onExploreClick }: { onExploreClick?: () => 
                       🍯
                     </div>
                     <div>
-                      <div className="text-xs font-bold leading-tight text-amber-100">Artisanal Reserve Harvest</div>
-                      <div className="text-[10px] text-amber-200/70">Glass & PET • 500g / 1kg Matrix</div>
+                      <div className="text-xs font-bold leading-tight text-amber-100">{t('hero.card_title', 'Artisanal Reserve Harvest')}</div>
+                      <div className="text-[10px] text-amber-200/70">{t('hero.card_sub', 'Glass & PET • 500g / 1kg Matrix')}</div>
                     </div>
                   </div>
                   <div className="text-right">
                     <span className="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[10px] font-bold">
-                      IN STOCK
+                      {t('hero.in_stock_badge', 'IN STOCK')}
                     </span>
                   </div>
                 </div>
@@ -135,16 +135,16 @@ export default function HeroBanner({ onExploreClick }: { onExploreClick?: () => 
               {/* Harvest Metrics Glass Row Below Photo */}
               <div className="grid grid-cols-3 gap-2 px-1 text-center">
                 <div className="p-2.5 rounded-2xl bg-white/5 border border-white/10 hover:border-amber-400/30 transition-all backdrop-blur-sm">
-                  <div className="text-[10px] text-amber-200/70 font-medium">Terroirs</div>
-                  <div className="text-xs font-bold text-amber-300 font-mono mt-0.5">All Types</div>
+                  <div className="text-[10px] text-amber-200/70 font-medium">{t('hero.metric_terroirs', 'Terroirs')}</div>
+                  <div className="text-xs font-bold text-amber-300 font-mono mt-0.5">{t('hero.metric_all_types', 'All Types')}</div>
                 </div>
                 <div className="p-2.5 rounded-2xl bg-white/5 border border-white/10 hover:border-amber-400/30 transition-all backdrop-blur-sm">
-                  <div className="text-[10px] text-amber-200/70 font-medium">SKU Matrix</div>
-                  <div className="text-xs font-bold text-amber-300 font-mono mt-0.5">Glass & PET</div>
+                  <div className="text-[10px] text-amber-200/70 font-medium">{t('hero.metric_sku', 'SKU Matrix')}</div>
+                  <div className="text-xs font-bold text-amber-300 font-mono mt-0.5">{t('hero.metric_glass_pet', 'Glass & PET')}</div>
                 </div>
                 <div className="p-2.5 rounded-2xl bg-white/5 border border-white/10 hover:border-amber-400/30 transition-all backdrop-blur-sm">
-                  <div className="text-[10px] text-amber-200/70 font-medium">Tare Engine</div>
-                  <div className="text-xs font-bold text-amber-300 font-mono mt-0.5">Auto Gross</div>
+                  <div className="text-[10px] text-amber-200/70 font-medium">{t('hero.metric_tare', 'Tare Engine')}</div>
+                  <div className="text-xs font-bold text-amber-300 font-mono mt-0.5">{t('hero.metric_auto_gross', 'Auto Gross')}</div>
                 </div>
               </div>
             </div>

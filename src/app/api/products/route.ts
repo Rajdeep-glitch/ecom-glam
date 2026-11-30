@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
 import { requireRole } from '@/lib/auth';
-import { checkRateLimit, RATE_LIMIT_TIERS } from '@/lib/rateLimit';
+import { checkRateLimitAsync, RATE_LIMIT_TIERS } from '@/lib/rateLimit';
 import { cacheManager, cachedJsonResponse } from '@/lib/cache';
 import { recordRequestStart } from '@/lib/metrics';
 
@@ -14,7 +14,7 @@ export async function GET(req: NextRequest) {
     const search = searchParams.get('search');
 
     // Throttling: Search queries have specific rate limit tier to protect against scraper spikes
-    const rateCheck = checkRateLimit(req, search ? RATE_LIMIT_TIERS.SEARCH : RATE_LIMIT_TIERS.BROWSE);
+    const rateCheck = await checkRateLimitAsync(req, search ? RATE_LIMIT_TIERS.SEARCH : RATE_LIMIT_TIERS.BROWSE);
     if (!rateCheck.allowed && rateCheck.response) {
       endRequestMetric(429);
       return rateCheck.response;
@@ -22,7 +22,7 @@ export async function GET(req: NextRequest) {
 
     const ifNoneMatch = req.headers.get('if-none-match');
     const cacheKey = `products:${searchParams.toString()}`;
-    const cached = cacheManager.get<any[]>(cacheKey);
+    const cached = await cacheManager.getAsync<any[]>(cacheKey);
 
     if (cached) {
       endRequestMetric(cached.isStale ? 200 : 304);
@@ -156,7 +156,7 @@ export async function GET(req: NextRequest) {
       };
     });
 
-    const etag = cacheManager.set(cacheKey, localizedProducts, 60, ['products']);
+    const etag = await cacheManager.setAsync(cacheKey, localizedProducts, 60, ['products']);
     endRequestMetric(200);
     return cachedJsonResponse(localizedProducts, etag, ifNoneMatch, {
       maxAge: 0,
@@ -256,7 +256,7 @@ export async function POST(req: NextRequest) {
     }
 
     // Invalidate product cache
-    cacheManager.invalidateTag('products');
+    await cacheManager.invalidateTagAsync('products');
 
     const created = await prisma.product.findUnique({
       where: { id: product.id },

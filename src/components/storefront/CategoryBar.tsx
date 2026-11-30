@@ -23,7 +23,7 @@ export default function CategoryBar({
             <span>{t('filter.all_categories', 'All Honey Varieties')}</span>
           </h3>
           <span className="text-[11px] text-amber-800/80 font-mono font-medium">
-            {categories.length} Monofloral & Wild Terroirs
+            {categories.length} {t('filter.terroirs_label', 'Monofloral & Wild Terroirs')}
           </span>
         </div>
 
@@ -38,7 +38,7 @@ export default function CategoryBar({
             }`}
           >
             <Sparkles className="w-3.5 h-3.5" />
-            <span>All Varieties</span>
+            <span>{t('filter.all_varieties_btn', 'All Varieties')}</span>
           </button>
 
           {categories.map((cat) => {

@@ -3,14 +3,14 @@ import bcrypt from 'bcryptjs';
 import prisma from '@/lib/prisma';
 import { signToken } from '@/lib/auth';
 import { Role } from '@/lib/types';
-import { checkRateLimit, RATE_LIMIT_TIERS } from '@/lib/rateLimit';
+import { checkRateLimitAsync, RATE_LIMIT_TIERS } from '@/lib/rateLimit';
 import { recordRequestStart } from '@/lib/metrics';
 
 export async function POST(req: NextRequest) {
   const endRequestMetric = recordRequestStart();
   try {
     // Enforce anti-brute-force rate limiting on login
-    const rateCheck = checkRateLimit(req, RATE_LIMIT_TIERS.AUTH);
+    const rateCheck = await checkRateLimitAsync(req, RATE_LIMIT_TIERS.AUTH);
     if (!rateCheck.allowed && rateCheck.response) {
       endRequestMetric(429);
       return rateCheck.response;

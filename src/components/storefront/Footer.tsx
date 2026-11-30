@@ -82,7 +82,7 @@ export default function StoreFooter() {
               </span>
             </div>
             <p className="text-xs text-amber-200/70 leading-relaxed">
-              Bespoke single-origin artisanal honey harvested sustainably across untamed Indian biospheres. Single-vendor private D2C platform with verified floral traceabilities.
+              {t('footer.about', 'Bespoke single-origin artisanal honey harvested sustainably across untamed Indian biospheres. Single-vendor private D2C platform with verified floral traceabilities.')}
             </p>
             <div className="text-[11px] font-mono text-amber-400/80">
               FSSAI Lic: 10022022000142 | HSN: 04090000
@@ -91,7 +91,7 @@ export default function StoreFooter() {
 
           <div>
             <h5 className="font-serif font-bold text-sm text-amber-200 uppercase tracking-wider mb-3">
-              Explore Varieties
+              {t('footer.explore_title', 'Explore Varieties')}
             </h5>
             <ul className="space-y-2 text-xs text-amber-200/70">
               <li>Sidr (Ber) Reserve Honey</li>
@@ -105,22 +105,22 @@ export default function StoreFooter() {
 
           <div>
             <h5 className="font-serif font-bold text-sm text-amber-200 uppercase tracking-wider mb-3">
-              Purity & Packaging
+              {t('footer.purity_title', 'Purity & Packaging')}
             </h5>
             <ul className="space-y-2 text-xs text-amber-200/70">
-              <li>NMR Lab Purity Verified</li>
-              <li>Tamper-Evident Luxury Glass</li>
-              <li>Food-Grade Lightweight PET</li>
-              <li>100% Unheated Raw Nectar</li>
+              <li>{t('hero.pillar_nmr', 'NMR Lab Purity Verified')}</li>
+              <li>{t('filter.glass', 'Tamper-Evident Luxury Glass')}</li>
+              <li>{t('filter.pet', 'Food-Grade Lightweight PET')}</li>
+              <li>{t('hero.badge_raw', '100% Unheated Raw Nectar')}</li>
             </ul>
           </div>
 
           <div className="space-y-3">
             <h5 className="font-serif font-bold text-sm text-amber-200 uppercase tracking-wider mb-3">
-              Language / भाषा
+              {t('footer.lang_title', 'Language / भाषा / தமிழ்')}
             </h5>
             <p className="text-xs text-amber-200/70">
-              Experience the storefront in your preferred localized dialect:
+              {t('footer.lang_desc', 'Experience the storefront in your preferred localized dialect:')}
             </p>
             <div className="flex flex-wrap gap-2">
               {languages.map((l) => (

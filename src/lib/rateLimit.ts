@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { isRedisConfigured, redisIncrWithExpiry } from './redis';
 
 interface RateLimitConfig {
   maxRequests: number; // Max allowed in window
@@ -110,4 +111,52 @@ export function checkRateLimit(
   record.lastRefill = now;
 
   return { allowed: true, headers: rateLimitHeaders };
+}
+
+/**
+ * Distributed async rate limiter backed by Upstash Redis when configured,
+ * falling back cleanly to the in-memory sliding window limiter.
+ */
+export async function checkRateLimitAsync(
+  req: NextRequest,
+  config: RateLimitConfig = RATE_LIMIT_TIERS.BROWSE
+): Promise<{ allowed: boolean; response?: NextResponse; headers: Record<string, string> }> {
+  if (!isRedisConfigured()) {
+    return checkRateLimit(req, config);
+  }
+
+  const ip = getClientIp(req);
+  const windowSec = Math.max(1, Math.ceil(config.windowMs / 1000));
+  const bucket = Math.floor(Date.now() / config.windowMs);
+  const key = `rl:${config.tierName}:${ip}:${bucket}`;
+
+  const count = await redisIncrWithExpiry(key, windowSec);
+  if (count === null) {
+    return checkRateLimit(req, config);
+  }
+
+  const remaining = Math.max(0, config.maxRequests - count);
+  const resetEpoch = Math.floor(Date.now() / 1000) + windowSec;
+  const headers: Record<string, string> = {
+    'X-RateLimit-Limit': config.maxRequests.toString(),
+    'X-RateLimit-Remaining': remaining.toString(),
+    'X-RateLimit-Reset': resetEpoch.toString(),
+    'X-RateLimit-Tier': config.tierName,
+    'X-RateLimit-Store': 'redis',
+  };
+
+  if (count > config.maxRequests) {
+    headers['Retry-After'] = windowSec.toString();
+    const response = NextResponse.json(
+      {
+        error: 'Too Many Requests',
+        message: `Rate limit exceeded for ${config.tierName}. Please retry in ${windowSec} seconds.`,
+        retryAfter: windowSec,
+      },
+      { status: 429, headers }
+    );
+    return { allowed: false, response, headers };
+  }
+
+  return { allowed: true, headers };
 }

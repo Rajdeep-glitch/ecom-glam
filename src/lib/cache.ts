@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { isRedisConfigured, redisDel, redisGet, redisSAdd, redisSet, redisSMembers } from './redis';
 
 interface CacheEntry<T> {
   data: T;
@@ -98,7 +99,43 @@ class ProductionCacheManager {
     return {
       keysCount: this.cache.size,
       tagsCount: this.tagIndex.size,
+      redisEnabled: isRedisConfigured(),
     };
+  }
+
+  public async getAsync<T>(key: string): Promise<{ data: T; etag: string; isStale: boolean } | null> {
+    const local = this.get<T>(key);
+    if (local && !local.isStale) return local;
+
+    if (isRedisConfigured()) {
+      const remote = await redisGet<{ data: T; etag: string }>(key);
+      if (remote?.data) {
+        return { data: remote.data, etag: remote.etag || this.generateEtag(JSON.stringify(remote.data)), isStale: false };
+      }
+    }
+    return local;
+  }
+
+  public async setAsync<T>(key: string, data: T, ttlSeconds: number, tags: string[] = []): Promise<string> {
+    const etag = this.set(key, data, ttlSeconds, tags);
+    if (isRedisConfigured()) {
+      await redisSet(key, { data, etag }, ttlSeconds);
+      for (const tag of tags) {
+        await redisSAdd(`tag:${tag}`, key);
+      }
+    }
+    return etag;
+  }
+
+  public async invalidateTagAsync(tag: string): Promise<number> {
+    let count = this.invalidateTag(tag);
+    if (isRedisConfigured()) {
+      const keys = await redisSMembers(`tag:${tag}`);
+      if (keys.length > 0) {
+        count += await redisDel(...keys, `tag:${tag}`);
+      }
+    }
+    return count;
   }
 }
 

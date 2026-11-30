@@ -3,6 +3,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { CartItem } from '@/lib/types';
 import { calculateShippingDetails, ShippingCalculation } from '@/lib/shipping';
+import { I18N_DEFAULTS } from '@/lib/i18nDefaults';
 
 interface LanguageOption {
   code: string;
@@ -40,6 +41,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     { code: 'hi', name: 'Hindi', nativeName: 'हिन्दी', direction: 'ltr' },
     { code: 'bn', name: 'Bengali', nativeName: 'বাংলা', direction: 'ltr' },
     { code: 'ar', name: 'Arabic', nativeName: 'العربية', direction: 'rtl' },
+    { code: 'ta', name: 'Tamil', nativeName: 'தமிழ்', direction: 'ltr' },
   ]);
   const [translations, setTranslations] = useState<Record<string, string>>({});
   const [isTranslating, setIsTranslating] = useState<boolean>(false);
@@ -56,7 +58,13 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       .then((res) => res.json())
       .then((data) => {
         if (Array.isArray(data) && data.length > 0) {
-          setLanguages(data);
+          setLanguages((prev) => {
+            const byCode = new Map(prev.map((l) => [l.code, l]));
+            for (const item of data) {
+              if (item?.code) byCode.set(item.code, item);
+            }
+            return Array.from(byCode.values());
+          });
         }
       })
       .catch(() => {});
@@ -113,7 +121,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   };
 
   const t = (key: string, fallback?: string): string => {
-    return translations[key] || fallback || key;
+    return translations[key] || I18N_DEFAULTS[lang]?.[key] || fallback || key;
   };
 
   const addToCart = (item: CartItem) => {

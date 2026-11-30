@@ -65,7 +65,7 @@ export default function CartDrawer() {
                   {t('cart.title', 'Your Honey Consignment')}
                 </h3>
                 <span className="text-[11px] text-stone-500 font-medium">
-                  {cart.length} item{cart.length !== 1 ? 's' : ''} in cart
+                  {cart.length} {t('cart.items_count', 'items in cart')}
                 </span>
               </div>
             </div>
@@ -95,13 +95,13 @@ export default function CartDrawer() {
             {shipping.freeShippingQualified ? (
               <div className="text-emerald-700 font-bold flex items-center gap-1.5 justify-center py-0.5">
                 <Sparkles className="w-4 h-4 text-emerald-600 animate-pulse" />
-                <span>You have unlocked FREE Courier Shipping!</span>
+                <span>{t('cart.free_unlocked', 'You have unlocked FREE Courier Shipping!')}</span>
               </div>
             ) : (
               <div className="space-y-1.5">
                 <div className="flex justify-between font-semibold text-stone-700">
-                  <span>Add ₹{shipping.amountNeededForFreeShipping} for FREE Shipping</span>
-                  <span className="text-amber-800 font-bold">Threshold: ₹{shipping.freeShippingThreshold}</span>
+                  <span>{t('cart.add_more_prefix', 'Add ₹')}{shipping.amountNeededForFreeShipping} {t('cart.add_more_suffix', 'for FREE Shipping')}</span>
+                  <span className="text-amber-800 font-bold">{t('cart.threshold', 'Threshold:')} ₹{shipping.freeShippingThreshold}</span>
                 </div>
                 <div className="w-full h-2.5 bg-amber-200/60 rounded-full overflow-hidden p-0.5">
                   <div
@@ -235,14 +235,14 @@ export default function CartDrawer() {
                   <span>{t('cart.shipping_est', 'Courier Shipping')}</span>
                   <span>
                     {shipping.shippingFee === 0 ? (
-                      <span className="text-emerald-700 font-bold">FREE</span>
+                      <span className="text-emerald-700 font-bold">{t('cart.free_badge', 'FREE')}</span>
                     ) : (
                       `₹${shipping.shippingFee}`
                     )}
                   </span>
                 </div>
                 <div className="flex justify-between text-base font-bold font-serif text-amber-950 pt-2 border-t border-stone-200/70">
-                  <span>Total Amount</span>
+                  <span>{t('cart.total_amount', 'Total Amount')}</span>
                   <span>₹{(shipping.subtotal + shipping.shippingFee).toFixed(2)}</span>
                 </div>
               </div>
@@ -261,7 +261,7 @@ export default function CartDrawer() {
                     setDeliveryLocation(e.target.value);
                     if (e.target.value.trim()) setLocationError(false);
                   }}
-                  placeholder="Enter delivery city, area, or pincode..."
+                  placeholder={t('cart.delivery_placeholder', 'Enter delivery city, area, or pincode...')}
                   className={`w-full px-3.5 py-2.5 rounded-xl bg-white/90 text-xs text-stone-900 placeholder:text-stone-400 border focus:outline-none focus:ring-2 transition-all ${
                     locationError
                       ? 'border-red-400 focus:ring-red-300'
@@ -270,7 +270,7 @@ export default function CartDrawer() {
                 />
                 {locationError && (
                   <p className="text-[11px] text-red-600 font-semibold">
-                    Please enter your delivery location before proceeding to checkout.
+                    {t('cart.delivery_error', 'Please enter your delivery location before proceeding to checkout.')}
                   </p>
                 )}
               </div>
