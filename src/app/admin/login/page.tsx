@@ -2,12 +2,12 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Lock, Mail, ShieldCheck, ArrowRight, AlertCircle, Sparkles } from 'lucide-react';
+import { Lock, Mail, ArrowRight, AlertCircle } from 'lucide-react';
 
 export default function AdminLoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState('admin@artisanalhoney.com');
-  const [password, setPassword] = useState('AdminPassword123!');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -29,16 +29,12 @@ export default function AdminLoginPage() {
       }
 
       router.push('/admin');
+      router.refresh();
     } catch (err: any) {
       setError(err.message || 'Authentication failed');
     } finally {
       setLoading(false);
     }
-  };
-
-  const setRoleDemo = (roleEmail: string, rolePass: string) => {
-    setEmail(roleEmail);
-    setPassword(rolePass);
   };
 
   return (
@@ -56,10 +52,10 @@ export default function AdminLoginPage() {
             <div className="absolute inset-0 rounded-3xl bg-amber-400/30 blur-md -z-10" />
           </div>
           <h1 className="text-2xl font-serif font-black text-amber-200">
-            Seller Central Portal
+            VIDYAMI HONEY Admin
           </h1>
           <p className="text-xs text-amber-300/70 mt-1">
-            Artisanal Honey D2C Operations & Command Suite
+            Operations & Command Suite — Sign in with your credentials
           </p>
         </div>
 
@@ -83,7 +79,7 @@ export default function AdminLoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="w-full pl-10 pr-4 py-3 rounded-2xl border border-amber-500/30 focus:outline-none focus:ring-2 focus:ring-amber-500/50 text-xs text-white bg-white/5 focus:bg-white/10 shadow-inner"
-                placeholder="admin@artisanalhoney.com"
+                placeholder="Enter admin email"
               />
             </div>
           </div>
@@ -110,38 +106,10 @@ export default function AdminLoginPage() {
             disabled={loading}
             className="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-amber-600 via-amber-500 to-yellow-500 hover:from-amber-700 hover:to-yellow-600 text-white font-black text-xs transition-all shadow-xl shadow-amber-600/30 flex items-center justify-center gap-2 mt-4 disabled:opacity-50 shimmer-button"
           >
-            {loading ? 'Authenticating Command Access...' : 'Sign In to Seller Central'}
+            {loading ? 'Authenticating...' : 'Sign In to Admin Panel'}
             <ArrowRight className="w-4 h-4" />
           </button>
         </form>
-
-        <div className="mt-8 pt-6 border-t border-amber-500/20">
-          <div className="text-[10px] text-amber-300/60 font-mono font-bold mb-3 text-center uppercase tracking-widest">
-            1-Click Demo Access
-          </div>
-          <div className="grid grid-cols-2 gap-2.5">
-            <button
-              type="button"
-              onClick={() => setRoleDemo('admin@artisanalhoney.com', 'AdminPassword123!')}
-              className="p-3 rounded-2xl border border-amber-500/30 bg-white/5 hover:bg-white/10 text-left text-xs transition-all"
-            >
-              <div className="font-bold text-amber-200 flex items-center gap-1.5">
-                <ShieldCheck className="w-3.5 h-3.5 text-amber-400" />
-                Super Admin
-              </div>
-              <div className="text-[10px] text-amber-300/60 truncate mt-0.5">admin@artisanalhoney.com</div>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setRoleDemo('dispatch@artisanalhoney.com', 'StaffPassword123!')}
-              className="p-3 rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 text-left text-xs transition-all"
-            >
-              <div className="font-bold text-stone-200">Dispatch Staff</div>
-              <div className="text-[10px] text-stone-400 truncate mt-0.5">dispatch@artisanalhoney.com</div>
-            </button>
-          </div>
-        </div>
       </div>
     </div>
   );

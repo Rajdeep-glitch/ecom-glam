@@ -50,6 +50,7 @@ export async function GET(req: NextRequest) {
     if (isNew) {
       res.cookies.set(COOKIE_NAME, sid, {
         httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
         sameSite: 'lax',
         path: '/',
         maxAge: 30 * 24 * 60 * 60,
@@ -93,6 +94,7 @@ export async function PUT(req: NextRequest) {
     if (isNew) {
       res.cookies.set(COOKIE_NAME, sid, {
         httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
         sameSite: 'lax',
         path: '/',
         maxAge: 30 * 24 * 60 * 60,

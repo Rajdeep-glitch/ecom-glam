@@ -20,7 +20,7 @@ export async function GET(req: NextRequest) {
     {
       status: 'HEALTHY',
       timestamp: new Date().toISOString(),
-      service: 'royal-honey-d2c',
+      service: 'vidyami-honey-d2c',
       version: '1.2.0-prod',
       telemetry: metrics,
       circuitBreakers: circuits,

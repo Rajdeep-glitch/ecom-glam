@@ -1,8 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getSupabaseAdminClient, getSupabaseBrowserClient } from '@/lib/supabase';
+import { checkRateLimitAsync, RATE_LIMIT_TIERS } from '@/lib/rateLimit';
 
 export async function POST(req: NextRequest) {
   try {
+    const rateCheck = await checkRateLimitAsync(req, RATE_LIMIT_TIERS.AUTH);
+    if (!rateCheck.allowed && rateCheck.response) {
+      return rateCheck.response;
+    }
+
     const body = await req.json();
     const { action, email, password, name } = body;
 
@@ -38,6 +44,7 @@ export async function POST(req: NextRequest) {
       if (data.session?.access_token) {
         res.cookies.set('sb_access_token', data.session.access_token, {
           httpOnly: true,
+          secure: process.env.NODE_ENV === 'production',
           sameSite: 'lax',
           path: '/',
           maxAge: 60 * 60 * 24 * 7,
