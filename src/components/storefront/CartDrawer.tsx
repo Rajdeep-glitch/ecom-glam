@@ -96,7 +96,6 @@ export default function CartDrawer() {
           <div className="p-3.5 bg-amber-50/50 border-b border-amber-100 text-xs">
             {shipping.freeShippingQualified ? (
               <div className="text-emerald-700 font-bold flex items-center gap-1.5 justify-center py-0.5">
-                <Sparkles className="w-4 h-4 text-emerald-600 animate-pulse" />
                 <span>{t('cart.free_unlocked', 'You have unlocked FREE Courier Shipping!')}</span>
               </div>
             ) : (

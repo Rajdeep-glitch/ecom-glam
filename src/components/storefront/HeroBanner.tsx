@@ -1,7 +1,7 @@
 'use client';
 
 import { useStore } from '@/context/StoreContext';
-import { Sparkles, ArrowRight, Award, Droplets, CheckCircle2, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Award } from 'lucide-react';
 
 export default function HeroBanner({ onExploreClick }: { onExploreClick?: () => void }) {
   const { t } = useStore();
@@ -23,12 +23,12 @@ export default function HeroBanner({ onExploreClick }: { onExploreClick?: () => 
       <div className="absolute top-1/2 left-1/3 w-64 h-64 bg-amber-600/15 rounded-full blur-2xl pointer-events-none -z-0" />
 
       <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 relative z-10">
-        {/* Sticky Note Strip on Hero Section */}
-        <div className="mb-6 sm:mb-8 rounded-2xl bg-amber-400/15 backdrop-blur-md border border-amber-300/35 px-4 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 shadow-lg shadow-amber-950/25">
-          <div className="flex items-center gap-2 text-xs font-medium text-amber-100">
-            <Sparkles className="w-3.5 h-3.5 text-amber-300 shrink-0 animate-pulse" />
-            <span>{t('nav.tagline', '100% Raw Artisanal Honey • Farm to Spoon')}</span>
-          </div>
+        {/* Compact Sticky Note on Hero Section */}
+        <div className="mb-5 inline-flex flex-wrap items-center gap-x-3 gap-y-1 rounded-full bg-amber-400/15 backdrop-blur-md border border-amber-300/35 px-4 py-1.5 shadow-lg shadow-amber-950/25">
+          <span className="text-xs font-medium text-amber-100">
+            {t('nav.tagline', '100% Raw Artisanal Honey • Farm to Spoon')}
+          </span>
+          <span className="hidden sm:inline text-amber-300/60">•</span>
           <span className="text-[11px] sm:text-xs font-semibold text-amber-300">
             {t('cart.free_shipping_notice', 'Free shipping on orders above ₹999!')}
           </span>
@@ -39,7 +39,6 @@ export default function HeroBanner({ onExploreClick }: { onExploreClick?: () => 
           <div className="lg:col-span-7 space-y-6">
             {/* Luminous Harvest Pill */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-400/30 backdrop-blur-md text-amber-200 text-xs font-semibold shadow-inner">
-              <Sparkles className="w-3.5 h-3.5 text-yellow-300 animate-pulse" />
               <span>{t('hero.badge', 'Bespoke Single-Origin Harvest • Winter 2026')}</span>
             </div>
 

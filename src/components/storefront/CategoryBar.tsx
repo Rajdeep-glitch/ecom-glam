@@ -1,7 +1,6 @@
 'use client';
 
 import { useStore } from '@/context/StoreContext';
-import { Sparkles } from 'lucide-react';
 
 export default function CategoryBar({
   categories,
@@ -34,7 +33,6 @@ export default function CategoryBar({
                 : 'glass-pill text-stone-700 hover:text-amber-950'
             }`}
           >
-            <Sparkles className="w-3.5 h-3.5" />
             <span>{t('filter.all_varieties_btn', 'All Varieties')}</span>
           </button>
 
