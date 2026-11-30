@@ -2,8 +2,8 @@ import React from 'react';
 import AdminSidebar from '@/components/admin/AdminSidebar';
 
 export const metadata = {
-  title: 'Amazon Seller Central Suite | Artisanal Honey D2C',
-  description: 'Operations command suite for artisanal and commercial honey store.',
+  title: 'VIDYAMI HONEY Admin | Operations Suite',
+  description: 'Operations command suite for VIDYAMI HONEY D2C store.',
 };
 
 export default function AdminLayout({
