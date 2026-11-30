@@ -291,10 +291,23 @@ export async function POST(req: NextRequest) {
         headers: rateCheck.headers,
       }
     );
-  } catch (error: any) {
-    endRequestMetric(400);
+  } catch (error: unknown) {
     console.error('Checkout error:', error);
-    return NextResponse.json({ error: error.message || 'Checkout failed' }, { status: 400 });
+    const err = error as { code?: string; message?: string; name?: string };
+    const isPrismaOrInternal =
+      typeof err?.code === 'string' && err.code.startsWith('P') ||
+      err?.name?.includes('Prisma');
+
+    if (isPrismaOrInternal) {
+      endRequestMetric(500);
+      return NextResponse.json(
+        { error: 'Checkout service temporarily unavailable. Please try again.' },
+        { status: 500 }
+      );
+    }
+
+    endRequestMetric(400);
+    return NextResponse.json({ error: err?.message || 'Checkout failed' }, { status: 400 });
   }
 }
 
