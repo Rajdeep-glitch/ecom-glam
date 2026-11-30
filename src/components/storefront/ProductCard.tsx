@@ -11,12 +11,13 @@ export default function ProductCard({ product }: { product: any }) {
 
   const fallbackLoc = getLocalizedProductFallback(lang, `${product.slug || ''} ${product.title || ''} ${product.variants?.[0]?.sku || ''}`);
   const catFallbackLoc = getLocalizedCategoryFallback(lang, product.categoryName || '');
-  const displayTitle = (lang !== 'en' && product.title === fallbackLoc?.title ? product.title : (lang !== 'en' && /^[A-Za-z0-9\s()\-&•,.]+$/.test(product.title || '') && fallbackLoc?.title)) || product.title;
-  const displaySummary = (lang !== 'en' && /^[A-Za-z0-9\s()\-&•,.]+$/.test(product.summary || '') && fallbackLoc?.summary) || product.summary;
-  const displayDescription = (lang !== 'en' && /^[A-Za-z0-9\s()\-&•,.]+$/.test(product.description || '') && fallbackLoc?.description) || product.description;
-  const displayOrigin = (lang !== 'en' && /^[A-Za-z0-9\s()\-&•,.]+$/.test(product.floralOrigin || '') && fallbackLoc?.floralOrigin) || product.floralOrigin;
-  const displayPurity = (lang !== 'en' && /^[A-Za-z0-9\s()\-&•,.]+$/.test(product.purityNotes || '') && fallbackLoc?.purityNotes) || product.purityNotes;
-  const displayCategory = (lang !== 'en' && /^[A-Za-z0-9\s()\-&•,.]+$/.test(product.categoryName || '') && catFallbackLoc?.name) || product.categoryName;
+  const isAsciiOnly = (str?: string) => Boolean(str && !/[^\x00-\x7F–—’‘“”₹•]/.test(str));
+  const displayTitle = (lang !== 'en' && isAsciiOnly(product.title) && fallbackLoc?.title) || product.title;
+  const displaySummary = (lang !== 'en' && isAsciiOnly(product.summary) && fallbackLoc?.summary) || product.summary;
+  const displayDescription = (lang !== 'en' && isAsciiOnly(product.description) && fallbackLoc?.description) || product.description;
+  const displayOrigin = (lang !== 'en' && isAsciiOnly(product.floralOrigin) && fallbackLoc?.floralOrigin) || product.floralOrigin;
+  const displayPurity = (lang !== 'en' && isAsciiOnly(product.purityNotes) && fallbackLoc?.purityNotes) || product.purityNotes;
+  const displayCategory = (lang !== 'en' && isAsciiOnly(product.categoryName) && catFallbackLoc?.name) || product.categoryName;
 
   const [selectedPackaging, setSelectedPackaging] = useState<'GLASS_JAR' | 'PET_JAR'>('GLASS_JAR');
   const [selectedWeight, setSelectedWeight] = useState<500 | 1000>(500);
