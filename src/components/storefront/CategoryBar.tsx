@@ -22,9 +22,6 @@ export default function CategoryBar({
             <span className="p-1 rounded-lg bg-amber-100 text-amber-800">🍯</span>
             <span>{t('filter.all_categories', 'All Honey Varieties')}</span>
           </h3>
-          <span className="text-[11px] text-amber-800/80 font-mono font-medium">
-            {categories.length} {t('filter.terroirs_label', 'Monofloral & Wild Terroirs')}
-          </span>
         </div>
 
         {/* Floating Glass Pills Carousel */}
