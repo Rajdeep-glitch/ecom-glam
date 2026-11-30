@@ -4,7 +4,7 @@ import { requireRole } from '@/lib/auth';
 import { checkRateLimitAsync, RATE_LIMIT_TIERS } from '@/lib/rateLimit';
 import { cacheManager, cachedJsonResponse } from '@/lib/cache';
 import { recordRequestStart } from '@/lib/metrics';
-import { getTamilCategoryFallback } from '@/lib/tamilCatalogFallback';
+import { getLocalizedCategoryFallback } from '@/lib/catalogTranslations';
 
 export const dynamic = 'force-dynamic';
 
@@ -48,7 +48,7 @@ export async function GET(req: NextRequest) {
     const localized = categories.map((cat) => {
       const match = cat.translations.find((t) => t.langCode === lang);
       const fallback = cat.translations.find((t) => t.langCode === 'en') || cat.translations[0];
-      const tamilFallback = !match && lang === 'ta' ? getTamilCategoryFallback(fallback?.slug || fallback?.name || '') : null;
+      const localizedFallback = !match ? getLocalizedCategoryFallback(lang, fallback?.slug || fallback?.name || '') : null;
       const activeTranslation = match || fallback;
 
       return {
@@ -57,9 +57,9 @@ export async function GET(req: NextRequest) {
         sortOrder: cat.sortOrder,
         isActive: cat.isActive,
         imageUrl: cat.imageUrl,
-        name: tamilFallback?.name || activeTranslation?.name || 'Untitled Category',
+        name: localizedFallback?.name || activeTranslation?.name || 'Untitled Category',
         slug: activeTranslation?.slug || cat.id,
-        description: tamilFallback?.desc || activeTranslation?.description || '',
+        description: localizedFallback?.desc || activeTranslation?.description || '',
         metaTitle: activeTranslation?.metaTitle || '',
         metaDescription: activeTranslation?.metaDescription || '',
         productCount: cat._count.products,

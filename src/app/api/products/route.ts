@@ -4,7 +4,7 @@ import { requireRole } from '@/lib/auth';
 import { checkRateLimitAsync, RATE_LIMIT_TIERS } from '@/lib/rateLimit';
 import { cacheManager, cachedJsonResponse } from '@/lib/cache';
 import { recordRequestStart } from '@/lib/metrics';
-import { getTamilCategoryFallback, getTamilProductFallback } from '@/lib/tamilCatalogFallback';
+import { getLocalizedCategoryFallback, getLocalizedProductFallback } from '@/lib/catalogTranslations';
 
 export const dynamic = 'force-dynamic';
 
@@ -120,12 +120,14 @@ export async function GET(req: NextRequest) {
     const localizedProducts = products.map((prod) => {
       const match = prod.translations.find((t) => t.langCode === lang);
       const fallback = prod.translations.find((t) => t.langCode === 'en') || prod.translations[0];
-      const tamilProd = !match && lang === 'ta' ? getTamilProductFallback(fallback?.slug || fallback?.title || '') : null;
+      const localizedProd = !match
+        ? getLocalizedProductFallback(lang, `${fallback?.slug || ''} ${fallback?.title || ''} ${prod.variants[0]?.sku || ''}`)
+        : null;
       const activeTranslation = match || fallback;
 
       const catMatch = prod.category.translations.find((t) => t.langCode === lang);
       const catFallback = prod.category.translations.find((t) => t.langCode === 'en') || prod.category.translations[0];
-      const tamilCat = !catMatch && lang === 'ta' ? getTamilCategoryFallback(catFallback?.slug || catFallback?.name || '') : null;
+      const localizedCat = !catMatch ? getLocalizedCategoryFallback(lang, catFallback?.slug || catFallback?.name || '') : null;
 
       // Find lowest and highest sale prices across available variants
       const prices = prod.variants.map((v) => v.salePrice);
@@ -136,7 +138,7 @@ export async function GET(req: NextRequest) {
       return {
         id: prod.id,
         categoryId: prod.categoryId,
-        categoryName: tamilCat?.name || catMatch?.name || catFallback?.name || 'Category',
+        categoryName: localizedCat?.name || catMatch?.name || catFallback?.name || 'Category',
         isFeatured: prod.isFeatured,
         isActive: prod.isActive,
         hsnCode: prod.hsnCode,
@@ -145,13 +147,13 @@ export async function GET(req: NextRequest) {
         minSalePrice,
         maxSalePrice,
         totalStock,
-        title: tamilProd?.title || activeTranslation?.title || 'Artisanal Honey',
+        title: localizedProd?.title || activeTranslation?.title || 'Artisanal Honey',
         slug: activeTranslation?.slug || prod.id,
-        summary: tamilProd?.summary || activeTranslation?.summary || '',
-        description: tamilProd?.description || activeTranslation?.description || '',
-        floralOrigin: tamilProd?.floralOrigin || activeTranslation?.floralOrigin || '',
-        purityNotes: tamilProd?.purityNotes || activeTranslation?.purityNotes || '',
-        storageTips: tamilProd?.storageTips || activeTranslation?.storageTips || '',
+        summary: localizedProd?.summary || activeTranslation?.summary || '',
+        description: localizedProd?.description || activeTranslation?.description || '',
+        floralOrigin: localizedProd?.floralOrigin || activeTranslation?.floralOrigin || '',
+        purityNotes: localizedProd?.purityNotes || activeTranslation?.purityNotes || '',
+        storageTips: localizedProd?.storageTips || activeTranslation?.storageTips || '',
         media: prod.media,
         primaryImage: prod.media.find((m) => m.isPrimary)?.url || prod.media[0]?.url || '/hero-honey.jpg',
         variants: prod.variants,

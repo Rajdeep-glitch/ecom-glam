@@ -29,7 +29,7 @@ export default function StorefrontHomePage() {
 
   // Fetch Categories
   useEffect(() => {
-    fetch(`/api/categories?lang=${lang}`)
+    fetch(`/api/categories?lang=${lang}`, { cache: 'no-store' })
       .then((res) => res.json())
       .then((data) => setCategories(Array.isArray(data) ? data : []));
   }, [lang]);

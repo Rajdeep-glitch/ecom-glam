@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useStore } from '@/context/StoreContext';
+import { getLocalizedProductFallback } from '@/lib/catalogTranslations';
 import {
   X,
   Trash2,
@@ -19,6 +20,7 @@ import {
 export default function CartDrawer() {
   const router = useRouter();
   const {
+    lang,
     isCartOpen,
     setIsCartOpen,
     cart,
@@ -143,7 +145,7 @@ export default function CartDrawer() {
                   />
                   <div className="flex-1 min-w-0">
                     <h4 className="font-bold text-xs text-stone-900 truncate">
-                      {item.title}
+                      {getLocalizedProductFallback(lang, `${item.title} ${item.sku}`)?.title || item.title}
                     </h4>
 
                     {/* Packaging & Weight specification */}

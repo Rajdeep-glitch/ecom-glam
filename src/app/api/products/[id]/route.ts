@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
 import { requireRole } from '@/lib/auth';
 import { cacheManager } from '@/lib/cache';
-import { getTamilCategoryFallback, getTamilProductFallback } from '@/lib/tamilCatalogFallback';
+import { getLocalizedCategoryFallback, getLocalizedProductFallback } from '@/lib/catalogTranslations';
 
 export async function GET(req: NextRequest, { params }: { params: { id: string } }) {
   try {
@@ -31,27 +31,29 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
 
     const match = product.translations.find((t) => t.langCode === lang);
     const fallback = product.translations.find((t) => t.langCode === 'en') || product.translations[0];
-    const tamilProd = !match && lang === 'ta' ? getTamilProductFallback(fallback?.slug || fallback?.title || '') : null;
+    const localizedProd = !match
+      ? getLocalizedProductFallback(lang, `${fallback?.slug || ''} ${fallback?.title || ''} ${product.variants[0]?.sku || ''}`)
+      : null;
     const activeTranslation = match || fallback;
 
     const catMatch = product.category?.translations?.find((t) => t.langCode === lang);
     const catFallback = product.category?.translations?.find((t) => t.langCode === 'en') || product.category?.translations?.[0];
-    const tamilCat = !catMatch && lang === 'ta' ? getTamilCategoryFallback(catFallback?.slug || catFallback?.name || '') : null;
+    const localizedCat = !catMatch ? getLocalizedCategoryFallback(lang, catFallback?.slug || catFallback?.name || '') : null;
 
     return NextResponse.json({
       ...product,
-      categoryName: tamilCat?.name || catMatch?.name || catFallback?.name || 'Honey Variety',
+      categoryName: localizedCat?.name || catMatch?.name || catFallback?.name || 'Honey Variety',
       primaryImage:
         product.media.find((m) => m.isPrimary)?.url ||
         product.media[0]?.url ||
         '/hero-honey.jpg',
-      title: tamilProd?.title || activeTranslation?.title || 'Artisanal Honey',
+      title: localizedProd?.title || activeTranslation?.title || 'Artisanal Honey',
       slug: activeTranslation?.slug || product.id,
-      summary: tamilProd?.summary || activeTranslation?.summary || '',
-      description: tamilProd?.description || activeTranslation?.description || '',
-      floralOrigin: tamilProd?.floralOrigin || activeTranslation?.floralOrigin || '',
-      purityNotes: tamilProd?.purityNotes || activeTranslation?.purityNotes || '',
-      storageTips: tamilProd?.storageTips || activeTranslation?.storageTips || '',
+      summary: localizedProd?.summary || activeTranslation?.summary || '',
+      description: localizedProd?.description || activeTranslation?.description || '',
+      floralOrigin: localizedProd?.floralOrigin || activeTranslation?.floralOrigin || '',
+      purityNotes: localizedProd?.purityNotes || activeTranslation?.purityNotes || '',
+      storageTips: localizedProd?.storageTips || activeTranslation?.storageTips || '',
       seoKeywords: activeTranslation?.seoKeywords || '',
     });
   } catch (error) {

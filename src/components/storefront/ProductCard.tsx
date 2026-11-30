@@ -3,10 +3,20 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useStore } from '@/context/StoreContext';
+import { getLocalizedCategoryFallback, getLocalizedProductFallback } from '@/lib/catalogTranslations';
 import { ShieldAlert, Box, ShoppingBag, Check, Sparkles, Scale } from 'lucide-react';
 
 export default function ProductCard({ product }: { product: any }) {
-  const { t, addToCart } = useStore();
+  const { lang, t, addToCart } = useStore();
+
+  const fallbackLoc = getLocalizedProductFallback(lang, `${product.slug || ''} ${product.title || ''} ${product.variants?.[0]?.sku || ''}`);
+  const catFallbackLoc = getLocalizedCategoryFallback(lang, product.categoryName || '');
+  const displayTitle = (lang !== 'en' && product.title === fallbackLoc?.title ? product.title : (lang !== 'en' && /^[A-Za-z0-9\s()\-&•,.]+$/.test(product.title || '') && fallbackLoc?.title)) || product.title;
+  const displaySummary = (lang !== 'en' && /^[A-Za-z0-9\s()\-&•,.]+$/.test(product.summary || '') && fallbackLoc?.summary) || product.summary;
+  const displayDescription = (lang !== 'en' && /^[A-Za-z0-9\s()\-&•,.]+$/.test(product.description || '') && fallbackLoc?.description) || product.description;
+  const displayOrigin = (lang !== 'en' && /^[A-Za-z0-9\s()\-&•,.]+$/.test(product.floralOrigin || '') && fallbackLoc?.floralOrigin) || product.floralOrigin;
+  const displayPurity = (lang !== 'en' && /^[A-Za-z0-9\s()\-&•,.]+$/.test(product.purityNotes || '') && fallbackLoc?.purityNotes) || product.purityNotes;
+  const displayCategory = (lang !== 'en' && /^[A-Za-z0-9\s()\-&•,.]+$/.test(product.categoryName || '') && catFallbackLoc?.name) || product.categoryName;
 
   const [selectedPackaging, setSelectedPackaging] = useState<'GLASS_JAR' | 'PET_JAR'>('GLASS_JAR');
   const [selectedWeight, setSelectedWeight] = useState<500 | 1000>(500);
@@ -71,7 +81,7 @@ export default function ProductCard({ product }: { product: any }) {
 
         {/* Floating Category Glass Pill */}
         <span className="absolute top-3.5 right-3.5 z-10 glass-pill text-amber-950 font-bold text-[10px] px-3 py-1 rounded-full shadow-xs">
-          {product.categoryName}
+          {displayCategory}
         </span>
 
         {/* Fragile Glass Alert Badge */}
@@ -96,7 +106,7 @@ export default function ProductCard({ product }: { product: any }) {
           <div className="space-y-2">
             <div className="flex items-center justify-between gap-2">
               <span className="text-[10px] font-bold uppercase tracking-wider text-amber-300">
-                {product.categoryName}
+                {displayCategory}
               </span>
               <span className="text-[10px] font-mono text-emerald-300">
                 {activeVariant?.stockQuantity > 0
@@ -105,19 +115,19 @@ export default function ProductCard({ product }: { product: any }) {
               </span>
             </div>
             <h4 className="font-serif font-bold text-sm text-white leading-snug">
-              {product.title}
+              {displayTitle}
             </h4>
-            {product.floralOrigin && (
+            {displayOrigin && (
               <p className="text-[11px] text-amber-200">
-                <span className="font-semibold text-amber-400">{t('product.origin', 'Origin:')}</span> {product.floralOrigin}
+                <span className="font-semibold text-amber-400">{t('product.origin', 'Origin:')}</span> {displayOrigin}
               </p>
             )}
             <p className="text-[11px] text-amber-100/90 leading-relaxed line-clamp-3">
-              {product.description || product.summary}
+              {displayDescription || displaySummary}
             </p>
-            {product.purityNotes && (
+            {displayPurity && (
               <p className="text-[10px] text-emerald-200/90 leading-snug">
-                <span className="font-semibold text-emerald-300">{t('product.purity', 'Purity:')}</span> {product.purityNotes}
+                <span className="font-semibold text-emerald-300">{t('product.purity', 'Purity:')}</span> {displayPurity}
               </p>
             )}
           </div>
@@ -133,12 +143,12 @@ export default function ProductCard({ product }: { product: any }) {
         <div className="flex-1 flex flex-col">
           <Link href={`/product/${product.id}`}>
             <h3 className="font-serif font-black text-base text-stone-900 group-hover:text-amber-800 transition-colors leading-snug min-h-[2.75rem]">
-              {product.title}
+              {displayTitle}
             </h3>
           </Link>
 
           <p className="text-xs text-stone-500 line-clamp-2 mt-1.5 leading-relaxed min-h-[2.5rem]">
-            {product.summary || product.floralOrigin || product.description}
+            {displaySummary || displayOrigin || displayDescription}
           </p>
         </div>
 
