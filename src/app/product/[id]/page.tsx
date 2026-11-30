@@ -75,17 +75,17 @@ export default function ProductDetailPage() {
         <StoreHeader />
         <div className="flex-1 max-w-7xl mx-auto px-4 py-20 text-center space-y-4">
           <h2 className="text-2xl font-serif font-black text-amber-950">
-            Honey Variety Not Found
+            {t('product.not_found', 'Honey Variety Not Found')}
           </h2>
           <p className="text-xs text-stone-500">
-            The requested harvest may have been retired or sold out.
+            {t('product.not_found_desc', 'The requested harvest may have been retired or sold out.')}
           </p>
           <Link
             href="/"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-amber-600 to-yellow-500 text-white font-bold text-xs shadow-md"
           >
             <ChevronLeft className="w-4 h-4" />
-            Back to All Varieties
+            {t('product.back_to_all', 'Back to All Varieties')}
           </Link>
         </div>
         <StoreFooter />
@@ -209,20 +209,20 @@ export default function ProductDetailPage() {
 
                     {savingsPercent > 0 && (
                       <div className="absolute top-4 left-4 bg-gradient-to-r from-amber-600 to-yellow-500 text-white font-black text-xs px-3.5 py-1.5 rounded-full shadow-lg shadow-amber-900/30 uppercase tracking-wider">
-                        SAVE {savingsPercent}%
+                        {t('product.save', 'SAVE')} {savingsPercent}%
                       </div>
                     )}
 
                     {isFragile && (
                       <div className="absolute top-4 right-4 bg-amber-950/80 backdrop-blur-md text-amber-200 font-bold text-xs px-3.5 py-1.5 rounded-full flex items-center gap-2 shadow-lg border border-amber-500/30">
                         <ShieldAlert className="w-4 h-4 text-amber-400" />
-                        <span>Fragile Glass Jar</span>
+                        <span>{t('product.fragile_jar_badge', 'Fragile Glass Jar')}</span>
                       </div>
                     )}
 
                     <div className="absolute bottom-4 left-4 bg-white/90 backdrop-blur-md text-xs px-3.5 py-1.5 rounded-xl text-stone-800 font-mono font-bold shadow-md border border-white/80 flex items-center gap-1.5">
                       <Scale className="w-3.5 h-3.5 text-stone-500" />
-                      <span>Tare Gross: {grossWeight}g</span>
+                      <span>{t('product.tare_gross', 'Tare Gross:')} {grossWeight}g</span>
                     </div>
                   </div>
 
@@ -340,8 +340,8 @@ export default function ProductDetailPage() {
                     )}
                   </div>
                   <div className="text-[11px] text-emerald-800 font-bold mt-1">
-                    {savings > 0 && `You save ₹${savings} (${savingsPercent}% discount) • `}
-                    5% GST Included
+                    {savings > 0 && `${t('product.you_save', 'You save')} ₹${savings} (${savingsPercent}% ${t('product.discount', 'discount')}) • `}
+                    {t('product.gst_included', '5% GST Included')}
                   </div>
                 </div>
 
@@ -350,7 +350,7 @@ export default function ProductDetailPage() {
                     SKU: {activeVariant?.sku}
                   </div>
                   <div className="text-[11px] text-stone-600 mt-0.5">
-                    Gross: <strong className="text-amber-950">{grossWeight}g</strong>
+                    {t('product.gross_label', 'Gross:')} <strong className="text-amber-950">{grossWeight}g</strong>
                   </div>
                 </div>
               </div>
@@ -361,10 +361,10 @@ export default function ProductDetailPage() {
                 <div>
                   <div className="flex justify-between items-center mb-2">
                     <span className="text-xs font-bold text-amber-950 uppercase tracking-wider">
-                      1. Packaging Material Option
+                      {t('product.step_packaging', '1. Packaging Material Option')}
                     </span>
                     <span className="text-[11px] text-amber-800 font-bold">
-                      {selectedPackaging === 'GLASS_JAR' ? 'Tamper-Evident Luxury Glass' : 'Lightweight Food-Grade PET'}
+                      {selectedPackaging === 'GLASS_JAR' ? t('product.glass_luxury', 'Tamper-Evident Luxury Glass') : t('product.pet_light', 'Lightweight Food-Grade PET')}
                     </span>
                   </div>
 
@@ -383,8 +383,8 @@ export default function ProductDetailPage() {
                           🍯
                         </div>
                         <div>
-                          <div className="text-xs font-black text-amber-950">Glass Jar</div>
-                          <div className="text-[10px] text-stone-500">Tamper-Proof Luxury</div>
+                          <div className="text-xs font-black text-amber-950">{t('product.glass_jar', 'Glass Jar')}</div>
+                          <div className="text-[10px] text-stone-500">{t('product.glass_sub', 'Tamper-Proof Luxury')}</div>
                         </div>
                       </div>
                       <ShieldAlert className="w-4 h-4 text-amber-700" />
@@ -404,8 +404,8 @@ export default function ProductDetailPage() {
                           📦
                         </div>
                         <div>
-                          <div className="text-xs font-black text-stone-900">Food-Grade PET</div>
-                          <div className="text-[10px] text-stone-500">Shatterproof Light</div>
+                          <div className="text-xs font-black text-stone-900">{t('product.pet_jar', 'Food-Grade PET')}</div>
+                          <div className="text-[10px] text-stone-500">{t('product.pet_sub', 'Shatterproof Light')}</div>
                         </div>
                       </div>
                       <Box className="w-4 h-4 text-stone-400" />
@@ -417,10 +417,10 @@ export default function ProductDetailPage() {
                 <div>
                   <div className="flex justify-between items-center mb-2">
                     <span className="text-xs font-bold text-amber-950 uppercase tracking-wider">
-                      2. Net Weight Capacity
+                      {t('product.step_weight', '2. Net Weight Capacity')}
                     </span>
                     <span className="text-[11px] text-stone-500 font-mono font-semibold">
-                      {selectedWeight}g Net
+                      {selectedWeight}g {t('product.net_suffix', 'Net')}
                     </span>
                   </div>
 
@@ -434,9 +434,9 @@ export default function ProductDetailPage() {
                           : 'glass-card text-stone-700 font-semibold hover:bg-white'
                       }`}
                     >
-                      <div className="text-xs font-black">500g (Pint Jar)</div>
+                      <div className="text-xs font-black">{t('product.weight_500_title', '500g (Pint Jar)')}</div>
                       <div className={`text-[10px] ${selectedWeight === 500 ? 'text-amber-200/80' : 'text-stone-400'}`}>
-                        Sample & Daily Use
+                        {t('product.weight_500_sub', 'Sample & Daily Use')}
                       </div>
                     </button>
 
@@ -449,9 +449,9 @@ export default function ProductDetailPage() {
                           : 'glass-card text-stone-700 font-semibold hover:bg-white'
                       }`}
                     >
-                      <div className="text-xs font-black">1kg (Family Pack)</div>
+                      <div className="text-xs font-black">{t('product.weight_1000_title', '1kg (Family Pack)')}</div>
                       <div className={`text-[10px] ${selectedWeight === 1000 ? 'text-amber-200/80' : 'text-stone-400'}`}>
-                        Maximum Economy
+                        {t('product.weight_1000_sub', 'Maximum Economy')}
                       </div>
                     </button>
                   </div>
@@ -464,7 +464,7 @@ export default function ProductDetailPage() {
                     <div>
                       <strong>{t('product.fragile_alert', 'Fragile Glass: Packed with extra shock-absorbent eco-cushioning.')}</strong>
                       <div className="text-[11px] text-amber-900/80 mt-0.5">
-                        Our logistics team attaches high-visibility Glass safety badges on all courier parcels.
+                        {t('product.fragile_sub', 'Our logistics team attaches high-visibility Glass safety badges on all courier parcels.')}
                       </div>
                     </div>
                   </div>
@@ -487,7 +487,7 @@ export default function ProductDetailPage() {
                   {added ? (
                     <>
                       <Check className="w-4 h-4" />
-                      <span>Added to Consignment!</span>
+                      <span>{t('product.added_consignment', 'Added to Consignment!')}</span>
                     </>
                   ) : (
                     <>
@@ -509,10 +509,10 @@ export default function ProductDetailPage() {
               <div className="flex items-center justify-between text-[11px] text-stone-500 pt-1">
                 <span className="flex items-center gap-1.5 font-medium">
                   <Truck className="w-3.5 h-3.5 text-amber-700" />
-                  Estimated Delivery: 2–3 Days Express
+                  {t('product.est_delivery', 'Estimated Delivery: 2–3 Days Express')}
                 </span>
                 <span className="font-bold text-emerald-700">
-                  Ready to Dispatch ({activeVariant?.stockQuantity || 50} in stock)
+                  {t('product.ready_dispatch', 'Ready to Dispatch')} ({activeVariant?.stockQuantity || 50} {t('product.in_stock_count', 'in stock')})
                 </span>
               </div>
             </div>
@@ -523,7 +523,7 @@ export default function ProductDetailPage() {
         <div className="rounded-[2.5rem] glass-card border border-white/90 shadow-2xl p-6 sm:p-8 space-y-6">
           <div className="flex border-b border-amber-100 gap-4 overflow-x-auto pb-1">
             {[
-              { id: 'desc', label: 'Artisanal Overview' },
+              { id: 'desc', label: t('product.tab_overview', 'Artisanal Overview') },
               { id: 'floral', label: t('product.floral_origin', 'Floral Source') },
               { id: 'purity', label: t('product.lab_notes', 'NMR Lab Analysis') },
               { id: 'storage', label: t('product.storage', 'Storage Guidelines') },
@@ -547,8 +547,7 @@ export default function ProductDetailPage() {
               <div className="space-y-4">
                 <p>{product.description}</p>
                 <div className="p-4 rounded-2xl glass-card-amber border border-amber-200 text-xs">
-                  <strong>Purity Seal:</strong> Our honey is never pasteurized, micro-filtered, or ultra-heated.
-                  Every jar contains naturally occurring live invertase, amylase, and catalase enzymes.
+                  <strong>{t('product.purity_seal', 'Purity Seal:')}</strong> {t('product.purity_seal_desc', 'Our honey is never pasteurized, micro-filtered, or ultra-heated. Every jar contains naturally occurring live invertase, amylase, and catalase enzymes.')}
                 </div>
               </div>
             )}
@@ -556,13 +555,13 @@ export default function ProductDetailPage() {
             {activeTab === 'floral' && (
               <div className="space-y-3">
                 <h4 className="font-serif font-black text-amber-950 text-base">
-                  Botanical & Floral Provenance
+                  {t('product.provenance_title', 'Botanical & Floral Provenance')}
                 </h4>
                 <p className="p-4 rounded-2xl glass-card-amber border border-amber-200 text-amber-950 font-semibold">
                   {product.floralOrigin || 'Wild natural blossom nectar sustainably harvested from Indian biospheres.'}
                 </p>
                 <p className="text-xs text-stone-500">
-                  Single-origin provenance ensures distinct seasonal terroir, viscosity, and natural sweetness without industrial blending.
+                  {t('product.provenance_desc', 'Single-origin provenance ensures distinct seasonal terroir, viscosity, and natural sweetness without industrial blending.')}
                 </p>
               </div>
             )}
@@ -570,15 +569,15 @@ export default function ProductDetailPage() {
             {activeTab === 'purity' && (
               <div className="space-y-3">
                 <h4 className="font-serif font-black text-amber-950 text-base">
-                  Nuclear Magnetic Resonance (NMR) & Carbon Isotope (SIRA) Testing
+                  {t('product.nmr_title', 'Nuclear Magnetic Resonance (NMR) & Carbon Isotope (SIRA) Testing')}
                 </h4>
                 <p className="p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200 text-emerald-950 font-semibold">
                   {product.purityNotes || 'NMR Spectrometry Certified: 0% Added Corn/Cane/Rice Sugar Syrup. Fructose/Glucose Ratio > 1.30.'}
                 </p>
                 <div className="text-xs text-stone-600 space-y-1 font-medium">
-                  <div>✓ C4 / C3 Sugar Adulteration: <strong>ABSENT (Pass)</strong></div>
-                  <div>✓ Moisture Content: <strong>&lt; 18.5% (Natural Non-fermenting)</strong></div>
-                  <div>✓ Antibiotic & Heavy Metal Residues: <strong>NOT DETECTED</strong></div>
+                  <div>✓ {t('product.nmr_c4', 'C4 / C3 Sugar Adulteration: ABSENT (Pass)')}</div>
+                  <div>✓ {t('product.nmr_moisture', 'Moisture Content: < 18.5% (Natural Non-fermenting)')}</div>
+                  <div>✓ {t('product.nmr_residue', 'Antibiotic & Heavy Metal Residues: NOT DETECTED')}</div>
                 </div>
               </div>
             )}
@@ -586,13 +585,13 @@ export default function ProductDetailPage() {
             {activeTab === 'storage' && (
               <div className="space-y-3">
                 <h4 className="font-serif font-black text-amber-950 text-base">
-                  Optimal Storage & Handling Instructions
+                  {t('product.storage_title', 'Optimal Storage & Handling Instructions')}
                 </h4>
                 <p className="p-4 rounded-2xl glass-card border border-stone-200 text-stone-800 font-medium">
                   {product.storageTips || 'Store at ambient room temperature in a dry pantry away from direct sunlight. Do NOT refrigerate.'}
                 </p>
                 <p className="text-xs text-stone-500">
-                  Natural crystallization is the hallmark of real unheated honey. To liquify, place the jar in a warm water bath (below 40°C).
+                  {t('product.storage_crystal', 'Natural crystallization is the hallmark of real unheated honey. To liquify, place the jar in a warm water bath (below 40°C).')}
                 </p>
               </div>
             )}

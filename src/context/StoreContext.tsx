@@ -4,6 +4,7 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 import { CartItem } from '@/lib/types';
 import { calculateShippingDetails, ShippingCalculation } from '@/lib/shipping';
 import { I18N_DEFAULTS } from '@/lib/i18nDefaults';
+import { EXTRA_I18N } from '@/lib/i18nExtra';
 
 interface LanguageOption {
   code: string;
@@ -121,7 +122,7 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   };
 
   const t = (key: string, fallback?: string): string => {
-    return translations[key] || I18N_DEFAULTS[lang]?.[key] || fallback || key;
+    return translations[key] || EXTRA_I18N[lang]?.[key] || I18N_DEFAULTS[lang]?.[key] || fallback || key;
   };
 
   const addToCart = (item: CartItem) => {

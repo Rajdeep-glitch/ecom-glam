@@ -5,6 +5,7 @@ import { useParams, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import StoreHeader from '@/components/storefront/StoreHeader';
 import StoreFooter from '@/components/storefront/Footer';
+import { useStore } from '@/context/StoreContext';
 import {
   CheckCircle,
   Truck,
@@ -18,6 +19,7 @@ import {
 export default function OrderSuccessPage() {
   const params = useParams();
   const searchParams = useSearchParams();
+  const { t } = useStore();
   const [order, setOrder] = useState<any | null>(null);
   const [loading, setLoading] = useState(true);
 
@@ -54,17 +56,17 @@ export default function OrderSuccessPage() {
         <StoreHeader />
         <div className="flex-1 max-w-7xl mx-auto px-4 py-20 text-center space-y-4">
           <h2 className="text-2xl font-serif font-black text-amber-950">
-            Order Not Found
+            {t('order.not_found', 'Order Not Found')}
           </h2>
           <p className="text-xs text-stone-500">
-            We could not locate this order consignment.
+            {t('order.not_found_desc', 'We could not locate this order consignment.')}
           </p>
           <Link
             href="/"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-amber-600 to-yellow-500 text-white font-bold text-xs shadow-md"
           >
             <ChevronLeft className="w-4 h-4" />
-            Back to Home
+            {t('order.back_home', 'Back to Home')}
           </Link>
         </div>
         <StoreFooter />
@@ -88,15 +90,15 @@ export default function OrderSuccessPage() {
 
           <div className="space-y-1">
             <h1 className="font-serif font-black text-2xl sm:text-4xl text-amber-950">
-              Honey Consignment Confirmed!
+              {t('order.confirmed_title', 'Honey Consignment Confirmed!')}
             </h1>
             <p className="text-xs sm:text-sm text-stone-600 max-w-md mx-auto">
-              Thank you for ordering, <strong>{order.customerName}</strong>. Your harvest is being carefully packaged with reinforced cushioning.
+              {t('order.thank_you', 'Thank you for ordering,')} <strong>{order.customerName}</strong>. {t('order.packaging_note', 'Your harvest is being carefully packaged with reinforced cushioning.')}
             </p>
           </div>
 
           <div className="inline-flex items-center gap-3 px-5 py-2 glass-card-amber rounded-full border border-amber-300 text-xs">
-            <span className="text-stone-600 font-medium">Order Reference:</span>
+            <span className="text-stone-600 font-medium">{t('order.reference', 'Order Reference:')}</span>
             <span className="font-mono font-black text-amber-950 text-sm">{order.orderNumber}</span>
           </div>
         </div>
@@ -105,7 +107,7 @@ export default function OrderSuccessPage() {
         <div className="rounded-3xl glass-card border border-white/90 p-6 sm:p-8 shadow-xl shadow-amber-950/5 space-y-5">
           <h3 className="font-serif font-black text-sm text-amber-950 flex items-center gap-2.5">
             <Truck className="w-4 h-4 text-amber-600" />
-            <span>Live Consignment Delivery Pipeline</span>
+            <span>{t('order.pipeline_title', 'Live Consignment Delivery Pipeline')}</span>
           </h3>
 
           <div className="grid grid-cols-4 gap-2 pt-2 text-center text-xs">
@@ -136,8 +138,8 @@ export default function OrderSuccessPage() {
 
           {order.shippingLabel?.trackingNumber && (
             <div className="mt-4 pt-4 border-t border-amber-100 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-stone-600">
-              <span>Carrier Partner: <strong>{order.shippingLabel.courierPartner}</strong></span>
-              <span>AWB Tracking: <strong className="font-mono text-amber-950">{order.shippingLabel.trackingNumber}</strong></span>
+              <span>{t('order.carrier_partner', 'Carrier Partner:')} <strong>{order.shippingLabel.courierPartner}</strong></span>
+              <span>{t('order.awb_tracking', 'AWB Tracking:')} <strong className="font-mono text-amber-950">{order.shippingLabel.trackingNumber}</strong></span>
             </div>
           )}
         </div>
@@ -159,13 +161,13 @@ export default function OrderSuccessPage() {
 
             <div className="text-right">
               <span className="px-3 py-1 bg-amber-950 text-amber-200 font-bold text-xs uppercase tracking-wider rounded-xl">
-                TAX INVOICE
+                {t('order.tax_invoice', 'TAX INVOICE')}
               </span>
               <div className="text-xs font-mono font-bold text-stone-900 mt-2">
                 {order.invoice?.invoiceNumber || `INV-2026-${order.orderNumber.split('-')[2]}`}
               </div>
               <div className="text-xs text-stone-500">
-                Date: {new Date(order.createdAt).toLocaleDateString('en-IN')}
+                {t('order.date', 'Date:')} {new Date(order.createdAt).toLocaleDateString('en-IN')}
               </div>
             </div>
           </div>
@@ -173,21 +175,21 @@ export default function OrderSuccessPage() {
           <div className="grid grid-cols-2 gap-4 text-xs">
             <div>
               <div className="font-bold text-stone-500 uppercase tracking-wider text-[10px]">
-                Shipping Destination:
+                {t('order.dest_label', 'Shipping Destination:')}
               </div>
               <div className="font-semibold text-stone-900 mt-1">{order.customerName}</div>
               <div className="text-stone-600">{order.shippingAddress}</div>
-              <div className="text-stone-600">Phone: {order.customerPhone}</div>
+              <div className="text-stone-600">{t('order.phone_label', 'Phone:')} {order.customerPhone}</div>
             </div>
 
             <div className="text-right">
               <div className="font-bold text-stone-500 uppercase tracking-wider text-[10px]">
-                Consignment Metadata:
+                {t('order.meta_label', 'Consignment Metadata:')}
               </div>
-              <div className="text-stone-900 font-mono mt-1">Order: {order.orderNumber}</div>
-              <div className="text-stone-600">Payment: {order.paymentMethod} ({order.paymentStatus})</div>
+              <div className="text-stone-900 font-mono mt-1">{t('order.order_label', 'Order:')} {order.orderNumber}</div>
+              <div className="text-stone-600">{t('order.payment_label', 'Payment:')} {order.paymentMethod} ({order.paymentStatus})</div>
               <div className="text-stone-900 font-semibold mt-1">
-                Gross Tare: {order.totalGrossWeightGrams}g
+                {t('order.tare_label', 'Gross Tare:')} {order.totalGrossWeightGrams}g
               </div>
             </div>
           </div>
@@ -196,11 +198,11 @@ export default function OrderSuccessPage() {
           <table className="w-full text-xs">
             <thead>
               <tr className="border-b border-stone-200 text-stone-500 text-[10px] uppercase">
-                <th className="py-2.5 text-left">Harvest Variety</th>
-                <th className="py-2.5 text-center">HSN</th>
-                <th className="py-2.5 text-center">Qty</th>
-                <th className="py-2.5 text-right">Unit Price</th>
-                <th className="py-2.5 text-right">Total (₹)</th>
+                <th className="py-2.5 text-left">{t('order.col_variety', 'Harvest Variety')}</th>
+                <th className="py-2.5 text-center">{t('order.col_hsn', 'HSN')}</th>
+                <th className="py-2.5 text-center">{t('order.col_qty', 'Qty')}</th>
+                <th className="py-2.5 text-right">{t('order.col_unit', 'Unit Price')}</th>
+                <th className="py-2.5 text-right">{t('order.col_total', 'Total (₹)')}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-stone-100">
@@ -224,7 +226,7 @@ export default function OrderSuccessPage() {
           {/* Pricing Breakdown */}
           <div className="border-t border-stone-200 pt-3 text-xs space-y-1.5">
             <div className="flex justify-between text-stone-600">
-              <span>Subtotal (Taxable Value):</span>
+              <span>{t('checkout.subtotal_taxable', 'Subtotal (Taxable Value):')}</span>
               <span>₹{order.subtotal}</span>
             </div>
             <div className="flex justify-between text-stone-600">
@@ -236,11 +238,11 @@ export default function OrderSuccessPage() {
               <span>₹{Math.round((order.taxAmount / 2) * 100) / 100}</span>
             </div>
             <div className="flex justify-between text-stone-600">
-              <span>Courier Logistics Shipping:</span>
-              <span>{order.shippingFee === 0 ? 'FREE' : `₹${order.shippingFee}`}</span>
+              <span>{t('checkout.courier_shipping', 'Courier Shipping:')}</span>
+              <span>{order.shippingFee === 0 ? t('cart.free_badge', 'FREE') : `₹${order.shippingFee}`}</span>
             </div>
             <div className="flex justify-between text-base font-bold font-serif text-amber-950 pt-2 border-t border-stone-200">
-              <span>Total Amount Paid (INR):</span>
+              <span>{t('order.total_paid', 'Total Amount Paid (INR):')}</span>
               <span>₹{order.totalAmount}</span>
             </div>
           </div>
@@ -248,7 +250,7 @@ export default function OrderSuccessPage() {
           {order.hasGlassPackaging && (
             <div className="p-3.5 rounded-2xl glass-card-amber border border-amber-300 text-xs text-amber-950 flex items-center gap-2.5">
               <ShieldAlert className="w-4 h-4 text-amber-600 shrink-0" />
-              <span>Consignment contains Fragile Glass packaging. Dispatched with shock-resistant cushioning.</span>
+              <span>{t('order.fragile_note', 'Consignment contains Fragile Glass packaging. Dispatched with shock-resistant cushioning.')}</span>
             </div>
           )}
         </div>
@@ -260,7 +262,7 @@ export default function OrderSuccessPage() {
             className="flex items-center gap-2 text-xs font-bold text-amber-800 hover:text-amber-950"
           >
             <ChevronLeft className="w-4 h-4" />
-            Continue Shopping
+            {t('order.continue_shopping', 'Continue Shopping')}
           </Link>
 
           <button
@@ -268,7 +270,7 @@ export default function OrderSuccessPage() {
             className="px-7 py-3 rounded-full bg-gradient-to-r from-amber-600 to-yellow-500 hover:from-amber-700 hover:to-yellow-600 text-white font-bold text-xs flex items-center gap-2 shadow-xl shadow-amber-600/30"
           >
             <Printer className="w-4 h-4" />
-            Print / Save PDF Tax Invoice
+            {t('order.print_invoice', 'Print / Save PDF Tax Invoice')}
           </button>
         </div>
       </main>

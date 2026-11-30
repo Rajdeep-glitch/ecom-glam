@@ -58,17 +58,17 @@ export default function CheckoutPage() {
         <div className="flex-1 max-w-7xl mx-auto px-4 py-20 text-center space-y-4">
           <div className="text-5xl">🍯</div>
           <h2 className="text-2xl font-serif font-black text-amber-950">
-            Your Cart is Empty
+            {t('checkout.empty_title', 'Your Cart is Empty')}
           </h2>
           <p className="text-xs text-stone-500">
-            Please select your favorite artisanal honey jars to proceed with checkout.
+            {t('checkout.empty_desc', 'Please select your favorite artisanal honey jars to proceed with checkout.')}
           </p>
           <Link
             href="/"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-amber-600 to-yellow-500 text-white font-bold text-xs shadow-md"
           >
             <ChevronLeft className="w-4 h-4" />
-            Explore Varieties
+            {t('checkout.explore_btn', 'Explore Varieties')}
           </Link>
         </div>
         <StoreFooter />
@@ -132,7 +132,7 @@ export default function CheckoutPage() {
             {t('checkout.title', 'Complete Your Honey Consignment')}
           </h1>
           <p className="text-xs text-stone-500 mt-1">
-            Single-vendor direct harvest consignment • Instant GST Tax Invoice Generated
+            {t('checkout.subtitle', 'Single-vendor direct harvest consignment • Instant GST Tax Invoice Generated')}
           </p>
         </div>
 
@@ -282,7 +282,7 @@ export default function CheckoutPage() {
                       {t('checkout.pay_online', 'Instant Online Payment (UPI, Credit/Debit Cards, Net Banking)')}
                     </div>
                     <div className="text-[11px] text-stone-500 mt-0.5">
-                      Fastest dispatch • Secured via 256-bit TLS encrypted Payment Gateway
+                      {t('checkout.pay_online_sub', 'Fastest dispatch • Secured via 256-bit TLS encrypted Payment Gateway')}
                     </div>
                   </div>
                 </label>
@@ -307,7 +307,7 @@ export default function CheckoutPage() {
                       {t('checkout.pay_cod', 'Cash on Delivery (COD)')}
                     </div>
                     <div className="text-[11px] text-stone-500 mt-0.5">
-                      Pay cash or UPI upon delivery directly to the courier agent
+                      {t('checkout.pay_cod_sub', 'Pay cash or UPI upon delivery directly to the courier agent')}
                     </div>
                   </div>
                 </label>
@@ -319,7 +319,7 @@ export default function CheckoutPage() {
           <div className="lg:col-span-5 space-y-5">
             <div className="rounded-3xl glass-card border border-white/90 p-6 sm:p-8 shadow-2xl shadow-amber-950/5 space-y-5">
               <h3 className="font-serif font-black text-base text-amber-950 border-b border-amber-100 pb-3">
-                Consignment Summary
+                {t('checkout.summary_title', 'Consignment Summary')}
               </h3>
 
               {/* Items in Consignment */}
@@ -331,7 +331,7 @@ export default function CheckoutPage() {
                         {item.quantity}x {item.title}
                       </div>
                       <div className="text-[10px] text-stone-500">
-                        {item.netWeightGrams}g ({item.packagingType === 'GLASS_JAR' ? 'Glass' : 'PET'}) • Gross: ~{item.grossWeightGrams * item.quantity}g
+                        {item.netWeightGrams}g ({item.packagingType === 'GLASS_JAR' ? t('product.glass_short', 'Glass') : t('product.pet_short', 'PET')}) • {t('checkout.gross_label', 'Gross:')} ~{item.grossWeightGrams * item.quantity}g
                       </div>
                     </div>
                     <div className="font-bold font-serif text-amber-950">
@@ -346,7 +346,7 @@ export default function CheckoutPage() {
                 <div className="flex justify-between items-center font-bold">
                   <span className="flex items-center gap-1.5">
                     <Scale className="w-4 h-4 text-amber-700" />
-                    Total Gross Courier Tare:
+                    {t('checkout.total_tare', 'Total Gross Courier Tare:')}
                   </span>
                   <span className="font-mono text-sm">
                     {shipping.totalGrossWeightGrams}g ({(shipping.totalGrossWeightGrams / 1000).toFixed(2)}kg)
@@ -355,7 +355,7 @@ export default function CheckoutPage() {
                 {shipping.hasGlassPackaging && (
                   <div className="text-[10px] text-amber-900 flex items-center gap-1.5 font-medium">
                     <ShieldAlert className="w-3.5 h-3.5 text-amber-700" />
-                    <span>Fragile Glass jars enclosed (protective air packaging applied)</span>
+                    <span>{t('checkout.glass_note', 'Fragile Glass jars enclosed (protective air packaging applied)')}</span>
                   </div>
                 )}
               </div>
@@ -363,25 +363,25 @@ export default function CheckoutPage() {
               {/* Price Calculation */}
               <div className="space-y-2 text-xs pt-2 border-t border-amber-100">
                 <div className="flex justify-between text-stone-600">
-                  <span>Subtotal (Taxable Value):</span>
+                  <span>{t('checkout.subtotal_taxable', 'Subtotal (Taxable Value):')}</span>
                   <span>₹{shipping.subtotal}</span>
                 </div>
                 <div className="flex justify-between text-stone-600">
-                  <span>GST (5% Inclusive):</span>
+                  <span>{t('checkout.gst_inclusive', 'GST (5% Inclusive):')}</span>
                   <span>₹{Math.round(shipping.subtotal * 0.05 * 100) / 100}</span>
                 </div>
                 <div className="flex justify-between text-stone-600">
-                  <span>Courier Shipping:</span>
+                  <span>{t('checkout.courier_shipping', 'Courier Shipping:')}</span>
                   <span>
                     {shipping.shippingFee === 0 ? (
-                      <strong className="text-emerald-700 font-bold">FREE</strong>
+                      <strong className="text-emerald-700 font-bold">{t('cart.free_badge', 'FREE')}</strong>
                     ) : (
                       `₹${shipping.shippingFee}`
                     )}
                   </span>
                 </div>
                 <div className="flex justify-between text-lg font-black font-serif text-amber-950 pt-2 border-t border-amber-200">
-                  <span>Total Payable:</span>
+                  <span>{t('checkout.total_payable', 'Total Payable:')}</span>
                   <span>₹{(shipping.subtotal + shipping.shippingFee).toFixed(2)}</span>
                 </div>
               </div>
@@ -394,14 +394,14 @@ export default function CheckoutPage() {
                 <Lock className="w-4 h-4" />
                 <span>
                   {isSubmitting
-                    ? 'Securing Harvest Order...'
+                    ? t('checkout.submitting', 'Securing Harvest Order...')
                     : t('checkout.place_order_btn', 'Confirm & Place Honey Order')}
                 </span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 
               <div className="text-center text-[10px] text-stone-400 font-medium">
-                Automated 1-Click Tax Invoice & Thermal Barcode Label generated immediately.
+                {t('checkout.invoice_note', 'Automated 1-Click Tax Invoice & Thermal Barcode Label generated immediately.')}
               </div>
             </div>
           </div>

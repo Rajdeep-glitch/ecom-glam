@@ -94,12 +94,12 @@ export default function StoreFooter() {
               {t('footer.explore_title', 'Explore Varieties')}
             </h5>
             <ul className="space-y-2 text-xs text-amber-200/70">
-              <li>Sidr (Ber) Reserve Honey</li>
-              <li>Wild Forest Raw Nectar</li>
-              <li>Himalayan Kashmiri White Honey</li>
-              <li>Sundarban Khalsi Mangrove</li>
-              <li>Raw Unfiltered Comb Honey</li>
-              <li>Mustard & Acacia Blossoms</li>
+              <li>{t('footer.var_1', 'Sidr (Ber) Reserve Honey')}</li>
+              <li>{t('footer.var_2', 'Wild Forest Raw Nectar')}</li>
+              <li>{t('footer.var_3', 'Himalayan Kashmiri White Honey')}</li>
+              <li>{t('footer.var_4', 'Sundarban Khalsi Mangrove')}</li>
+              <li>{t('footer.var_5', 'Raw Unfiltered Comb Honey')}</li>
+              <li>{t('footer.var_6', 'Mustard & Acacia Blossoms')}</li>
             </ul>
           </div>
 
@@ -143,12 +143,12 @@ export default function StoreFooter() {
         {/* Bottom Copyright */}
         <div className="pt-8 border-t border-amber-900/60 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-amber-400/60">
           <div>
-            © 2026 Royal Nectar Apiaries. All Rights Reserved. Single-Vendor Private D2C Platform.
+            {t('footer.copyright', '© 2026 Royal Nectar Apiaries. All Rights Reserved. Single-Vendor Private D2C Platform.')}
           </div>
           <div className="flex gap-4">
-            <span>Privacy Policy</span>
-            <span>Terms of Trade</span>
-            <span>Shipping & Invoicing Terms</span>
+            <span>{t('footer.privacy', 'Privacy Policy')}</span>
+            <span>{t('footer.terms', 'Terms of Trade')}</span>
+            <span>{t('footer.shipping_terms', 'Shipping & Invoicing Terms')}</span>
           </div>
         </div>
       </div>
