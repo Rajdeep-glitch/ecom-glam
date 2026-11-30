@@ -38,10 +38,14 @@ export default function StoreHeader({ onSearch }: { onSearch?: (q: string) => vo
         {/* Brand Logo with Glowing Aura */}
         <Link href="/" className="flex items-center gap-2 sm:gap-3 min-w-0 group">
           <div className="relative shrink-0">
-            <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-gradient-to-tr from-amber-600 via-amber-500 to-yellow-400 flex items-center justify-center text-lg sm:text-2xl shadow-lg shadow-amber-600/30 group-hover:scale-105 transition-transform duration-300">
-              🍯
+            <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-white/95 border border-amber-200/80 p-1.5 flex items-center justify-center shadow-lg shadow-amber-950/10 group-hover:scale-105 transition-transform duration-300">
+              <img
+                src="/vidyami-logo.png"
+                alt="VIDYAMI HONEY"
+                className="w-full h-full object-contain"
+              />
             </div>
-            <div className="absolute inset-0 rounded-2xl bg-amber-400/30 blur-md -z-10 group-hover:bg-amber-400/50 transition-all" />
+            <div className="absolute inset-0 rounded-2xl bg-amber-400/20 blur-md -z-10 group-hover:bg-amber-400/40 transition-all" />
           </div>
           <div className="min-w-0">
             <span className="font-serif font-black text-base sm:text-2xl tracking-tight text-amber-950 block leading-tight truncate">

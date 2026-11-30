@@ -46,10 +46,14 @@ export default function AdminLoginPage() {
       <div className="max-w-md w-full rounded-[2.5rem] glass-card-dark border border-amber-400/30 p-8 sm:p-10 shadow-2xl relative z-10 backdrop-blur-2xl">
         <div className="text-center mb-8">
           <div className="relative inline-block mb-3">
-            <div className="w-16 h-16 rounded-3xl bg-gradient-to-tr from-amber-600 via-amber-500 to-yellow-400 text-white flex items-center justify-center text-3xl shadow-xl shadow-amber-600/40">
-              🍯
+            <div className="w-16 h-16 rounded-3xl bg-white/95 p-2.5 flex items-center justify-center shadow-xl shadow-amber-600/30">
+              <img
+                src="/vidyami-logo.png"
+                alt="VIDYAMI HONEY"
+                className="w-full h-full object-contain"
+              />
             </div>
-            <div className="absolute inset-0 rounded-3xl bg-amber-400/30 blur-md -z-10" />
+            <div className="absolute inset-0 rounded-3xl bg-amber-400/25 blur-md -z-10" />
           </div>
           <h1 className="text-2xl font-serif font-black text-amber-200">
             VIDYAMI HONEY Admin

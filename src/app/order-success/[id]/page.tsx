@@ -148,8 +148,9 @@ export default function OrderSuccessPage() {
         <div id="printable-tax-invoice" className="rounded-3xl glass-card border border-white/90 p-6 sm:p-8 shadow-2xl space-y-6">
           <div className="flex justify-between items-start border-b border-stone-200 pb-4">
             <div>
-              <div className="font-serif font-black text-xl text-amber-950">
-                🍯 Artisanal Royal Honey Co. Ltd.
+              <div className="font-serif font-black text-xl text-amber-950 flex items-center gap-2">
+                <img src="/vidyami-logo.png" alt="VIDYAMI HONEY" className="w-7 h-7 object-contain" />
+                <span>VIDYAMI HONEY</span>
               </div>
               <p className="text-xs text-stone-500 mt-0.5">
                 Suite 104, Apiary Reserve, Western Ghats, Karnataka 577101

@@ -74,8 +74,12 @@ export default function StoreFooter() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="space-y-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-600 to-yellow-400 flex items-center justify-center text-2xl shadow-md">
-                🍯
+              <div className="w-10 h-10 rounded-xl bg-amber-50/95 p-1.5 flex items-center justify-center shadow-md shrink-0">
+                <img
+                  src="/vidyami-logo.png"
+                  alt="VIDYAMI HONEY"
+                  className="w-full h-full object-contain"
+                />
               </div>
               <span className="font-serif font-black text-xl text-amber-200">
                 {t('nav.store_name', 'VIDYAMI HONEY')}

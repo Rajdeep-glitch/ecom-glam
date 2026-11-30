@@ -40,11 +40,15 @@ export default function AdminSidebar() {
       {/* Mobile Top Bar */}
       <div className="lg:hidden bg-stone-950 text-amber-50 px-4 py-3 flex items-center justify-between border-b border-amber-500/20 sticky top-0 z-40">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-amber-600 via-amber-500 to-yellow-400 flex items-center justify-center text-base">
-            🍯
+          <div className="w-8 h-8 rounded-xl bg-white/95 p-1 flex items-center justify-center shrink-0">
+            <img
+              src="/vidyami-logo.png"
+              alt="VIDYAMI HONEY"
+              className="w-full h-full object-contain"
+            />
           </div>
           <span className="font-serif font-black text-sm tracking-wide text-amber-200">
-            SELLER CENTRAL
+            VIDYAMI ADMIN
           </span>
         </div>
         <button
@@ -74,17 +78,21 @@ export default function AdminSidebar() {
       <div className="p-5 border-b border-amber-500/20 bg-amber-950/30">
         <div className="flex items-center gap-3">
           <div className="relative">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-amber-600 via-amber-500 to-yellow-400 flex items-center justify-center text-xl shadow-lg shadow-amber-600/30">
-              🍯
+            <div className="w-10 h-10 rounded-2xl bg-white/95 p-1.5 flex items-center justify-center shadow-lg shadow-amber-600/20">
+              <img
+                src="/vidyami-logo.png"
+                alt="VIDYAMI HONEY"
+                className="w-full h-full object-contain"
+              />
             </div>
-            <div className="absolute inset-0 rounded-2xl bg-amber-400/30 blur-sm -z-10" />
+            <div className="absolute inset-0 rounded-2xl bg-amber-400/20 blur-sm -z-10" />
           </div>
           <div>
             <h1 className="font-serif font-black text-sm tracking-wide text-amber-200">
-              SELLER CENTRAL
+              VIDYAMI HONEY
             </h1>
             <p className="text-[10px] text-amber-400/80 font-mono tracking-wider uppercase font-semibold">
-              Honey Command Suite
+              Operations Suite
             </p>
           </div>
         </div>

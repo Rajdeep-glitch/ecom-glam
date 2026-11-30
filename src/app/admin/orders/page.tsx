@@ -280,7 +280,8 @@ export default function AdminOrdersPage() {
               <div className="flex justify-between items-start border-b border-stone-300 pb-4">
                 <div>
                   <div className="text-xl font-black font-serif text-amber-950 flex items-center gap-2">
-                    🍯 Artisanal Royal Honey Co. Ltd.
+                    <img src="/vidyami-logo.png" alt="VIDYAMI HONEY" className="w-7 h-7 object-contain" />
+                    <span>VIDYAMI HONEY</span>
                   </div>
                   <p className="text-xs text-stone-500 mt-1 max-w-xs">
                     Suite 104, Apiary Reserve, Western Ghats, Karnataka 577101
