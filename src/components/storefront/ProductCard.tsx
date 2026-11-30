@@ -99,43 +99,16 @@ export default function ProductCard({ product }: { product: any }) {
           <span>{grossWeight}g {t('product.tare_unit', 'tare')}</span>
         </span>
 
-        {/* Hover Product Details Overlay */}
+        {/* Full Product Image Preview on Card Hover */}
         <Link
           href={`/product/${product.id}`}
-          className="absolute inset-0 z-20 bg-amber-950/90 backdrop-blur-md text-amber-50 p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-between overflow-y-auto"
+          className="absolute inset-0 z-20 bg-gradient-to-b from-white via-amber-50/40 to-white p-2 flex items-center justify-center opacity-0 scale-95 group-hover:opacity-100 group-hover:scale-100 transition-all duration-300 ease-out"
         >
-          <div className="space-y-2">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-amber-300">
-                {displayCategory}
-              </span>
-              <span className="text-[10px] font-mono text-emerald-300">
-                {activeVariant?.stockQuantity > 0
-                  ? `${activeVariant.stockQuantity} ${t('product.in_stock_count', 'in stock')}`
-                  : t('product.out_of_stock', 'Out of stock')}
-              </span>
-            </div>
-            <h4 className="font-serif font-bold text-sm text-white leading-snug">
-              {displayTitle}
-            </h4>
-            {displayOrigin && (
-              <p className="text-[11px] text-amber-200">
-                <span className="font-semibold text-amber-400">{t('product.origin', 'Origin:')}</span> {displayOrigin}
-              </p>
-            )}
-            <p className="text-[11px] text-amber-100/90 leading-relaxed line-clamp-3">
-              {displayDescription || displaySummary}
-            </p>
-            {displayPurity && (
-              <p className="text-[10px] text-emerald-200/90 leading-snug">
-                <span className="font-semibold text-emerald-300">{t('product.purity', 'Purity:')}</span> {displayPurity}
-              </p>
-            )}
-          </div>
-          <div className="pt-2 border-t border-amber-500/20 flex items-center justify-between text-[11px] font-bold text-amber-300">
-            <span>SKU: {activeVariant?.sku}</span>
-            <span>{t('product.view_details', 'View Full Details →')}</span>
-          </div>
+          <img
+            src={activeVariant?.variantImageUrl || product.primaryImage}
+            alt={displayTitle}
+            className="w-full h-full object-contain"
+          />
         </Link>
       </div>
 
