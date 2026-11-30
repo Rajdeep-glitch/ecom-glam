@@ -90,7 +90,7 @@ export default function HeroBanner({ onExploreClick }: { onExploreClick?: () => 
             <div className="absolute -inset-2 bg-gradient-to-r from-amber-500/20 via-yellow-500/30 to-amber-600/20 rounded-3xl blur-xl opacity-75 group-hover:opacity-100 transition duration-1000 -z-10" />
 
             {/* Main Glassmorphic Photo Container */}
-            <div className="group relative rounded-3xl p-3 glass-card-dark border border-amber-400/30 shadow-2xl shadow-amber-950/40 overflow-hidden space-y-3">
+            <div className="group relative rounded-3xl p-3 glass-card-dark border border-amber-400/30 shadow-2xl shadow-amber-950/40 overflow-hidden">
               {/* Product Visual Container with Aspect Ratio */}
               <div className="relative aspect-[4/3] sm:aspect-[16/11] rounded-2xl overflow-hidden shadow-inner border border-amber-500/20 bg-gradient-to-b from-amber-50/95 via-white to-amber-100/90 flex items-center justify-center p-3">
                 <img
@@ -98,22 +98,6 @@ export default function HeroBanner({ onExploreClick }: { onExploreClick?: () => 
                   alt="VIDYAMI HONEY Natural & Wild Flower Raw Honey"
                   className="w-full h-full object-contain transform transition-transform duration-700 group-hover:scale-105"
                 />
-              </div>
-
-              {/* Harvest Metrics Glass Row Below Photo */}
-              <div className="grid grid-cols-3 gap-2 px-1 text-center">
-                <div className="p-2.5 rounded-2xl bg-white/5 border border-white/10 hover:border-amber-400/30 transition-all backdrop-blur-sm">
-                  <div className="text-[10px] text-amber-200/70 font-medium">{t('hero.metric_terroirs', 'Terroirs')}</div>
-                  <div className="text-xs font-bold text-amber-300 font-mono mt-0.5">{t('hero.metric_all_types', 'All Types')}</div>
-                </div>
-                <div className="p-2.5 rounded-2xl bg-white/5 border border-white/10 hover:border-amber-400/30 transition-all backdrop-blur-sm">
-                  <div className="text-[10px] text-amber-200/70 font-medium">{t('hero.metric_sku', 'SKU Matrix')}</div>
-                  <div className="text-xs font-bold text-amber-300 font-mono mt-0.5">{t('hero.metric_glass_pet', 'Glass & PET')}</div>
-                </div>
-                <div className="p-2.5 rounded-2xl bg-white/5 border border-white/10 hover:border-amber-400/30 transition-all backdrop-blur-sm">
-                  <div className="text-[10px] text-amber-200/70 font-medium">{t('hero.metric_tare', 'Tare Engine')}</div>
-                  <div className="text-xs font-bold text-amber-300 font-mono mt-0.5">{t('hero.metric_auto_gross', 'Auto Gross')}</div>
-                </div>
               </div>
             </div>
           </div>
