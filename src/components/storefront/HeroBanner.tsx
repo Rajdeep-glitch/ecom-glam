@@ -23,6 +23,17 @@ export default function HeroBanner({ onExploreClick }: { onExploreClick?: () => 
       <div className="absolute top-1/2 left-1/3 w-64 h-64 bg-amber-600/15 rounded-full blur-2xl pointer-events-none -z-0" />
 
       <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-12 relative z-10">
+        {/* Sticky Note Strip on Hero Section */}
+        <div className="mb-6 sm:mb-8 rounded-2xl bg-amber-400/15 backdrop-blur-md border border-amber-300/35 px-4 py-2.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5 shadow-lg shadow-amber-950/25">
+          <div className="flex items-center gap-2 text-xs font-medium text-amber-100">
+            <Sparkles className="w-3.5 h-3.5 text-amber-300 shrink-0 animate-pulse" />
+            <span>{t('nav.tagline', '100% Raw Artisanal Honey • Farm to Spoon')}</span>
+          </div>
+          <span className="text-[11px] sm:text-xs font-semibold text-amber-300">
+            {t('cart.free_shipping_notice', 'Free shipping on orders above ₹999!')}
+          </span>
+        </div>
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           {/* Left Text Column (7 cols) */}
           <div className="lg:col-span-7 space-y-6">

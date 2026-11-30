@@ -33,22 +33,6 @@ export default function StoreHeader({ onSearch }: { onSearch?: (q: string) => vo
 
   return (
     <div className="sticky top-0 z-40 px-2 sm:px-4 pt-2 pb-1 transition-all">
-      {/* Top Floating Announcement Bar */}
-      <div className="max-w-7xl mx-auto mb-2 rounded-full glass-card-dark text-amber-200 text-[11px] sm:text-xs py-1.5 px-4 flex items-center justify-between border border-amber-500/30 shadow-lg shadow-amber-950/15">
-        <div className="flex items-center gap-2 truncate">
-          <Sparkles className="w-3.5 h-3.5 text-amber-400 shrink-0 animate-pulse" />
-          <span className="font-medium truncate text-amber-100">
-            {t('nav.tagline', '100% Raw Artisanal Honey • Farm to Spoon')}
-          </span>
-        </div>
-
-        <div className="flex items-center gap-3 shrink-0">
-          <span className="hidden md:inline text-amber-300/90 font-semibold text-[11px]">
-            {t('cart.free_shipping_notice', 'Free shipping on orders above ₹999!')}
-          </span>
-        </div>
-      </div>
-
       {/* Main Floating Glassmorphic Navbar */}
       <nav className="max-w-7xl mx-auto rounded-2xl sm:rounded-3xl glass-card border border-white/80 shadow-xl shadow-amber-950/5 px-3 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-6">
         {/* Brand Logo with Glowing Aura */}
