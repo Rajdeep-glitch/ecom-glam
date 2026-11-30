@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import Script from 'next/script';
 import StoreHeader from '@/components/storefront/StoreHeader';
 import StoreFooter from '@/components/storefront/Footer';
 import { useStore } from '@/context/StoreContext';
@@ -88,6 +89,86 @@ export default function CheckoutPage() {
     const fullShippingAddress = `${formData.street}, ${formData.city}, ${formData.state} - ${formData.postalCode}`;
 
     try {
+      // If Online Payment is selected, initialize Razorpay first
+      if (formData.paymentMethod === 'ONLINE_UPI_CARD') {
+        const initRes = await fetch('/api/payments/razorpay/create-order', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Idempotency-Key': idempotencyKey,
+          },
+          body: JSON.stringify({
+            customerName: formData.name,
+            customerEmail: formData.email,
+            customerPhone: formData.phone,
+            shippingAddress: fullShippingAddress,
+            billingAddress: fullShippingAddress,
+            idempotencyKey,
+            items: cart,
+          }),
+        });
+
+        const initData = await initRes.json();
+        if (!initRes.ok) {
+          throw new Error(initData.error || 'Failed to initialize Razorpay payment');
+        }
+
+        // If Razorpay API keys are configured and script is loaded, open Razorpay modal
+        if (initData.ready && initData.razorpayOrderId && typeof (window as any).Razorpay === 'function') {
+          const rzpOptions = {
+            key: initData.razorpayKeyId,
+            amount: initData.amountPaise,
+            currency: initData.currency || 'INR',
+            name: 'VIDYAMI HONEY',
+            description: `Order ${initData.orderNumber}`,
+            order_id: initData.razorpayOrderId,
+            prefill: {
+              name: formData.name,
+              email: formData.email,
+              contact: formData.phone,
+            },
+            theme: { color: '#d97706' },
+            modal: {
+              ondismiss: () => {
+                setIsSubmitting(false);
+                setErrorMessage('Payment was cancelled. You can try again anytime.');
+              },
+            },
+            handler: async (response: any) => {
+              try {
+                const verifyRes = await fetch('/api/payments/razorpay/verify', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({
+                    orderId: initData.orderId,
+                    razorpay_order_id: response.razorpay_order_id,
+                    razorpay_payment_id: response.razorpay_payment_id,
+                    razorpay_signature: response.razorpay_signature,
+                  }),
+                });
+                const verifyData = await verifyRes.json();
+                if (!verifyRes.ok) {
+                  throw new Error(verifyData.error || 'Payment signature verification failed');
+                }
+                clearCart();
+                const tokenQuery = initData.guestAccessToken
+                  ? `?token=${encodeURIComponent(initData.guestAccessToken)}`
+                  : '';
+                router.push(`/order-success/${initData.orderId}${tokenQuery}`);
+              } catch (verifyErr: any) {
+                setErrorMessage(verifyErr.message || 'Payment verification failed');
+                setIsSubmitting(false);
+              }
+            },
+          };
+
+          const rzp = new (window as any).Razorpay(rzpOptions);
+          rzp.open();
+          return;
+        }
+      }
+
+      // COD or Pre-API fallback when Razorpay keys are not yet configured
       const res = await fetch('/api/checkout', {
         method: 'POST',
         headers: {
@@ -117,13 +198,13 @@ export default function CheckoutPage() {
       router.push(`/order-success/${data.order.id}${tokenQuery}`);
     } catch (err: any) {
       setErrorMessage(err.message || 'An error occurred during checkout');
-    } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
     <div className="min-h-screen flex flex-col bg-stone-50 relative">
+      <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="lazyOnload" />
       <StoreHeader />
 
       <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 w-full space-y-8">

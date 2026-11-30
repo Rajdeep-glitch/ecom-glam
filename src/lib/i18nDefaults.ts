@@ -1,6 +1,6 @@
 export const I18N_DEFAULTS: Record<string, Record<string, string>> = {
   en: {
-    'nav.store_name': 'Royal Nectar Apiaries',
+    'nav.store_name': 'VIDYAMI HONEY',
     'nav.tagline': '100% Raw Artisanal Honey • Farm to Spoon',
     'nav.subtitle': 'Direct Artisanal Honey Harvest',
     'nav.search_placeholder': 'Search floral origins, sidr, wild forest...',
@@ -88,7 +88,7 @@ export const I18N_DEFAULTS: Record<string, Record<string, string>> = {
     'footer.lang_desc': 'Experience the storefront in your preferred localized dialect:',
   },
   hi: {
-    'nav.store_name': 'रॉयल नेक्टर एपियरीज़',
+    'nav.store_name': 'VIDYAMI HONEY',
     'nav.tagline': '१००% शुद्ध अपरिष्कृत शहद • सीधे मधुवाटिका से',
     'nav.subtitle': 'प्रत्यक्ष कारीगर शहद फसल',
     'nav.search_placeholder': 'सिद्र, वन शहद या फूलों की किस्में खोजें...',
@@ -176,7 +176,7 @@ export const I18N_DEFAULTS: Record<string, Record<string, string>> = {
     'footer.lang_desc': 'अपनी पसंदीदा भाषा में स्टोर का अनुभव करें:',
   },
   bn: {
-    'nav.store_name': 'রয়্যাল নেক্টার এপিয়ারিজ',
+    'nav.store_name': 'VIDYAMI HONEY',
     'nav.tagline': '১০০% খাঁটি অপরিশোধিত মধু • সরাসরি মৌচাক থেকে',
     'nav.subtitle': 'সরাসরি প্রাকৃতিক মধু সংগ্রহ',
     'nav.search_placeholder': 'সিদর, সুন্দরবন বা বুনো মধু খুঁজুন...',
@@ -264,7 +264,7 @@ export const I18N_DEFAULTS: Record<string, Record<string, string>> = {
     'footer.lang_desc': 'আপনার পছন্দের ভাষায় ওয়েবসাইটটি দেখুন:',
   },
   ar: {
-    'nav.store_name': 'مناحل الرحيق الملكي',
+    'nav.store_name': 'VIDYAMI HONEY',
     'nav.tagline': 'عسل طبيعي خام ١٠٠٪ • من المنحل إلى مائدتك',
     'nav.subtitle': 'حصاد العسل الحرفي المباشر',
     'nav.search_placeholder': 'ابحث عن عسل السدر، الغابات البرية...',
@@ -352,7 +352,7 @@ export const I18N_DEFAULTS: Record<string, Record<string, string>> = {
     'footer.lang_desc': 'تصفح المتجر باللغة المفضلة لديك:',
   },
   ta: {
-    'nav.store_name': 'ராயல் நெக்டார் தேன் பண்ணை',
+    'nav.store_name': 'VIDYAMI HONEY',
     'nav.tagline': '100% சுத்தமான இயற்கை தேன் • பண்ணையிலிருந்து நேரடியாக',
     'nav.subtitle': 'நேரடி இயற்கை தேன் அறுவடை',
     'nav.search_placeholder': 'சிதர், காட்டுத் தேன் அல்லது மலர் வகைகளைத் தேடுங்கள்...',

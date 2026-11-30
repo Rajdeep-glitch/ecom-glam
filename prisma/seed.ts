@@ -90,7 +90,7 @@ async function main() {
   console.log('Creating Dynamic UI CMS Translations...');
   const uiTranslationsList = [
     // Navigation & Common
-    { key: 'nav.store_name', en: 'Royal Nectar Apiaries', hi: 'रॉयल नेक्टर एपियरीज़', bn: 'রয়্যাল নেক্টার মৌচাক', ar: 'مناحل رويال نكتار الملكية' },
+    { key: 'nav.store_name', en: 'VIDYAMI HONEY', hi: 'VIDYAMI HONEY', bn: 'VIDYAMI HONEY', ar: 'VIDYAMI HONEY' },
     { key: 'nav.tagline', en: '100% Raw Artisanal Honey • Farm to Spoon', hi: '१००% शुद्ध प्राकृतिक शहद • खेत से सीधे आपकी थाली तक', bn: '১০০% খাঁটি বন্য মধু • প্রকৃতি থেকে সরাসরি টেবিলে', ar: 'عسل نحل نقي ١٠٠٪ خام • من الخلية إلى مائدتك' },
     { key: 'nav.home', en: 'Home', hi: 'होम', bn: 'হোম', ar: 'الرئيسية' },
     { key: 'nav.catalog', en: 'Honey Varieties', hi: 'शहद की किस्में', bn: 'মধুর ধরন', ar: 'أصناف العسل' },

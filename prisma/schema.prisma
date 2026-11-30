@@ -213,8 +213,12 @@ model Order {
   shippingFee           Float
   totalAmount           Float
   paymentMethod         String   @default("ONLINE_UPI_CARD") // ONLINE_UPI_CARD, COD
+  paymentGateway        String   @default("RAZORPAY") // RAZORPAY, COD
   paymentStatus         String   @default("PAID") // PENDING, PAID, FAILED, REFUNDED
   paymentTransactionId  String?
+  razorpayOrderId       String?  @unique
+  razorpayPaymentId     String?
+  razorpaySignature     String?
   status                String   @default("CONFIRMED") // PENDING, CONFIRMED, PACKED, SHIPPED, DELIVERED, CANCELLED, RETURNED
   notes                 String?
   idempotencyKey        String?  @unique

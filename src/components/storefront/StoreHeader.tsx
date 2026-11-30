@@ -61,7 +61,7 @@ export default function StoreHeader({ onSearch }: { onSearch?: (q: string) => vo
           </div>
           <div className="min-w-0">
             <span className="font-serif font-black text-base sm:text-2xl tracking-tight text-amber-950 block leading-tight truncate">
-              {t('nav.store_name', 'Royal Nectar Apiaries')}
+              {t('nav.store_name', 'VIDYAMI HONEY')}
             </span>
             <span className="hidden sm:block text-[10px] tracking-widest uppercase font-semibold text-amber-700/90">
               {t('nav.subtitle', 'Direct Artisanal Honey Harvest')}

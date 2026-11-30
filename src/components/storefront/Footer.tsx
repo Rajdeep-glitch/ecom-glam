@@ -78,7 +78,7 @@ export default function StoreFooter() {
                 🍯
               </div>
               <span className="font-serif font-black text-xl text-amber-200">
-                {t('nav.store_name', 'Royal Nectar Apiaries')}
+                {t('nav.store_name', 'VIDYAMI HONEY')}
               </span>
             </div>
             <p className="text-xs text-amber-200/70 leading-relaxed">
@@ -143,7 +143,7 @@ export default function StoreFooter() {
         {/* Bottom Copyright */}
         <div className="pt-8 border-t border-amber-900/60 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-amber-400/60">
           <div>
-            {t('footer.copyright', '© 2026 Royal Nectar Apiaries. All Rights Reserved. Single-Vendor Private D2C Platform.')}
+            {t('footer.copyright', '© 2026 VIDYAMI HONEY. All Rights Reserved. Single-Vendor Private D2C Platform.')}
           </div>
           <div className="flex gap-4">
             <span>{t('footer.privacy', 'Privacy Policy')}</span>
